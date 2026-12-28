@@ -1,3 +1,5 @@
+![Engineering loop](.github/engineering-loop.png)
+
 # engineering-loop
 
 The engineering loop as a Claude Code plugin: a **knowledge loop** (`docs-*`) that keeps a repository's
