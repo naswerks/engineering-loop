@@ -186,8 +186,8 @@ const KEPT = {
   'spec-retro': ['`to fix before the merge`', 'N logged · N to fix before the merge · N forwarded · N closed · N UNHOMED', "EACH SEAT'S SIZE BESIDE ITS SPEC'S ESTIMATE"],
   'docs-process': ['sessions/pipeline-review.md', 'none is dropped', "Respect a required doc's budget"],
   'docs-status': ['audited', 'over budget'],
-  'pipeline-audit': ['A fact you fix; a decision you propose', 'checked against, never reopened', 'You run no suites', 'Do each once, or its nearest harmless form', '*settled*', '*narrowed*', '*open*', 'research/pipeline-audit.md', 'Trace every ask'],
-  'pipeline-review': ['the tree is the proof', 'Written down is not done', "The merge is the owner's", 'The range nobody reviewed', 'before fixing anything', 'a test that fails without it', 'sessions/pipeline-review.md', 'a helper that has none of this session'],
+  'pipeline-audit': ['A fact you fix; a decision you propose', 'checked against, never reopened', 'No build, no suite, no install, no server, no browser', 'Do each once in its nearest harmless form', 'What is stored under a name the run changes', '*settled*', '*narrowed*', '*open*', 'research/pipeline-audit.md', 'Trace every ask'],
+  'pipeline-review': ['the tree is the proof', 'Written down is not done', "The merge is the owner's", 'The range nobody reviewed', 'before fixing anything', 'a test that fails without it', 'sessions/pipeline-review.md', 'a helper that has none of this session', 'never more helpers than the run had seats', 'One row per thing, carrying every id it goes by'],
   'docs-audit-patterns': ['You change no rule', 'You delete nothing without the owner', 'No rule is lost', 'the situation first', 'One rule per heading'],
 };
 const lost = (read) => Object.entries(KEPT).flatMap(([skill, anchors]) => anchors.filter((a) => !fold(read(skill)).includes(a)).map((a) => `${skill}: ${a}`));

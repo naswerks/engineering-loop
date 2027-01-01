@@ -53,26 +53,36 @@ review happened, and what it found.
 
 ### 1. Read, in this order
 
-1. **The brief and every numbered spec** — the plan, and the pieces each spec says it finishes.
+**You read the run's four accounts yourself:** the brief, the tracker, the code review and the retro.
+**A seat's own record** — its spec, its board, its working doc — can go to a helper, one helper per
+seat and never more helpers than the run had seats, each returning rows for your ledger.
+
+1. **The brief and every numbered spec** — the plan, and the pieces each spec says it finishes. A piece
+   is a thing its seat would report as shipped with its own proof.
 2. **The tracker** — the rulings made during the run, the deferred findings log (each entry's destination,
-   and each one marked `to fix before the merge`), the incidents.
+   and each one marked `to fix before the merge`), the incidents. A log that carries no such mark was
+   kept before it existed: sort it yourself, and an entry with a code fix in this effort is one.
 3. **Every seat's `plan.md` and `tldr.md`** in `sessions/` — its FINAL's shipped list, its honest gaps, its
    deferred findings, what it said the owner could try.
 4. **`sessions/code-review.md` and `sessions/coordinator-retrospective.md`.**
 5. **The effort's working docs,** by the names the tracker's manifest or their `Source:` lines give.
-   `docs/working/` is a shared queue: never infer membership from the folder.
+   `docs/working/` is a shared queue: never infer membership from the folder. When a docs-process row
+   already filed the effort, they are in its home, and the open issues that row wrote into the living
+   docs are findings you drain.
 6. **The PR** — its diff against the base branch the rails name, its checks on the current head job by
-   job, and its body.
+   job, and its body. A check that has not finished, or ran on an earlier head, has not passed.
 
 ### 2. The ledger: everything left, in one table
 
 Each row says what it is, where you found it said, what the tree shows, why it was left (the reason on
-record, or "none recorded"), and its class. These passes only read, so helpers may take them in parallel;
-you consolidate, and you check a helper's row in the tree before you keep it.
+record, or "none recorded"), and its class. **One row per thing, carrying every id it goes by:** the same
+defect arrives as a spec's property, a review finding and a doc line. These passes only read, so helpers
+may take them; you consolidate, and you open the line a helper cites before you keep its row.
 
 - **Spec to tree.** Every piece each spec names: built as planned · built differently, and who ruled it ·
   partly · not built. No single document shows a dropped piece: read the spec's rows, then the seat's
-  `plan.md`, then its FINAL, then the tree.
+  `plan.md`, then its FINAL, then the tree. A coordinator's ruling explains a departure; it does not
+  close a defect.
 - **Said to done.** Everything the run said would happen later: each honest gap, each deferred finding,
   each promise in a `plan.md`, each ruling and rider (was it applied?), each review finding, each item of
   the retro's backlog, each log entry marked `to fix before the merge`, each working doc's Living Docs
@@ -81,21 +91,25 @@ you consolidate, and you check a helper's row in the tree before you keep it.
 - **The plan against the coordinator's notes.** Every place the run departed from the plan, and whether the
   specs, the docs, the code comments and the PR body followed.
 - **The range nobody reviewed.** Everything committed after the commit the code review read: the fixit,
-  and the coordinator's own commits. Read it as the code review read the rest.
-- **The merge itself.** What merging sets off — the diff against the deploy workflows' path filters,
-  migrations, secrets, version floors, publishes, restarts — the owner's steps and their order, the waiting
-  pipelines and open PRs it moves the ground under, and the worktrees and processes the run left.
+  the coordinator's own commits, and a docs-process row's. Read it as the code review read the rest.
+- **The merge itself.** What merging sets off: read the diff against the path filters of the workflows
+  that deploy or publish, and for migrations, secrets and version floors. Whether it can merge: has the
+  base branch moved since the head's checks ran, and does a trial merge conflict. What it moves the
+  ground under: the waiting pipelines whose briefs or specs name a file this diff changes, and the open
+  PRs. And what the run left: `git worktree list`, and any process it started.
 
 | Class | What it is | What you do |
 |---|---|---|
-| **blocks the merge** | a red check, a broken feature, a conflict with the base branch | fix it first |
-| **fix now** | any code fix in this effort's own code | fix it, with a test that failed first |
-| **the owner's** | a product decision, a true constraint, an act only they may take | ask once, with your pick |
-| **not this effort** | code outside it, with no fix here | a destination that exists, from `spec-retro`'s closed set |
-| **closed** | done, or no longer true | its receipt in the tree |
+| **blocks the merge** | a red check, a check not yet run on this head, a broken feature, a conflict with the base branch | fix it, or run it, first |
+| **fix now** | anything this effort got wrong that a change here puts right: its code, a test it owes, a doc line or a comment it made false, in this diff or outside it | fix it: code with a test that failed first, a false line where it stands |
+| **the owner's** | a product decision, an act only they may take | ask once, with your pick |
+| **not this effort** | a fault that was there before, with no fix here | a destination that exists, from `spec-retro`'s closed set. A PR body is not one |
+| **closed** | done, no longer true, or a true constraint with nothing owed | its receipt in the tree, or its reason |
 
 A piece a seat left unfinished counts as explained only by one of the four reasons `spec-seat` names.
-Size, time and "a follow-up" explain nothing: the piece is **fix now**.
+Size, time and "a follow-up" explain nothing, whatever the brief allowed: the piece is **fix now**.
+**Order what you fix:** what blocks the merge, then what is untrue, then the rest. A defect you read and
+did not run is said so.
 
 ### 3. The merge answer — in the chat, first
 
@@ -104,7 +118,8 @@ Size, time and "a follow-up" explain nothing: the piece is **fix now**.
 - **What is missing,** by ledger row.
 - **What merging sets off,** and what it moves under other work.
 
-Then the ledger and the plan for the walk. Told `answer only`, stop here. Otherwise go on without waiting.
+Then the ledger. Told `answer only`, stop here: the answer and the ledger, no plan for a walk. Otherwise
+go on without waiting.
 
 ### 4. Walk it locally, before fixing anything
 
@@ -114,7 +129,8 @@ the command that runs the thing end to end where there is not.
 
 - **The plan is short and ordered.** For each thing a person can use: the path to walk and what passing
   looks like. Build it from the specs' verification properties, the seats' "what the owner could try"
-  lines and the code review's "could not verify" list.
+  lines and the code review's "could not verify" list. Check each such line against the head first: a
+  later seat may have made it false.
 - **In use, not at rest.** Open the menu, submit the form, fill the table. Use values as long as real
   ones. Walk each size the repository supports, and beside the base branch where a look changed.
 - **What breaks joins the ledger.**
@@ -124,8 +140,9 @@ the command that runs the thing end to end where there is not.
 ### 5. Fix everything that has a code fix
 
 On the effort's branch, each fix with a test that fails without it. Helpers may fix in parallel on files
-that do not overlap; after each one merges back, build and rerun what it touched, because fixes made apart
-collide where they meet. A fixed item comes out of a living doc's open issues in the same change. Stage
+that do not overlap, a few at a time; after each one merges back, build and rerun what it touched,
+because fixes made apart collide where they meet. A long ledger is still this session's: it is what
+helpers are for. A fixed item comes out of a living doc's open issues in the same change. Stage
 by explicit paths, verify with `verify-staged`, and push the effort's branch as the rails say — never the
 base branch.
 

@@ -17,11 +17,12 @@ reads has changed: the sequence's kinds and columns and the kick text are as the
   (*stands*, *changed*, *gone*, *cannot tell by reading*), work already built, each value that crosses seats, each
   act given to a person. It does the research the specs left for build time, files it in the pipeline's
   `research/` with each question ending *settled*, *narrowed* or *open*, and writes the answer into the spec. It
-  fixes facts and proposes decisions, never reopens one of the owner's rulings, runs no suites, and files
+  fixes facts and proposes decisions, never reopens one of the owner's rulings, runs no build, suite, server or
+  browser, and files
   `research/pipeline-audit.md`. It is not a seat, and nothing refuses a kick without it.
 - **`pipeline-review`: the review before the merge.** A fresh session, opened by a person once the retro is filed
   and the PR is open. It is the reader of both accounts of the run, the code review's and the retro's. It builds
-  one ledger of everything left, checked in the tree (each spec's pieces, everything the run said would happen
+  one ledger of everything left, checked in the tree and read with no more helpers than the run had seats (each spec's pieces, everything the run said would happen
   later, every departure from the plan, the range committed after the code review read, and what the merge sets
   off), answers whether the PR can merge, walks the result locally the repository's own way, fixes everything
   that has a code fix with a test that failed first, has a helper with none of its context read the fixes, files
@@ -49,8 +50,9 @@ reads has changed: the sequence's kinds and columns and the kick text are as the
 - **The sizing rule** (`pipeline-create` § The sizing rule). A spec is the most one session can build and verify,
   and where a seat's harness compacts and carries on, a session does not end at a compaction. The author starts
   with the whole plan in one spec and cuts only for a hand-off, for parallel work, or for capacity by the
-  repository's own yardstick; counts from the tree, never in a person's hours or days; and says so when one spec is
-  left, because that is not a pipeline. The text that sized a spec to end before a compaction, with room to spare,
+  repository's own yardstick; counts from the tree, never in a person's hours or days; hands pieces on separate files
+  to helpers, so a spec is counted by what its seat holds; and says so when one spec is left, or when each step's
+  answer decides the next, because that is not a pipeline. The text that sized a spec to end before a compaction, with room to spare,
   is gone.
 - **A spec is finished.** No spec defines a partial of itself: each carries `Finishes: every piece this spec
   names`. A seat leaves a piece only when something outside refused, it needs the owner's decision, it waits on a

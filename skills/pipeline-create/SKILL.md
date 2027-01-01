@@ -116,9 +116,12 @@ between two sessions, which is where reviews find their defects.
   - **a hand-off** — something the seat cannot do, and cannot wait for inside its own run, must happen
     first: another effort's merge, the owner's decision, a release only a person makes. A suite or a
     release the seat starts and waits on is not one;
-  - **parallel** — the halves share no source files and are wanted at the same time;
+  - **parallel** — the halves share no source files and are wanted at the same time, and neither is a
+    piece a helper could take inside one spec;
   - **capacity** — the spec is past what one session carries, by the repository's yardstick. Cut at
     capacity, never down to the usual size.
+
+  A reason allows a cut. It never requires one.
 - **Never a reason:** another layer or language, another heading in the plan, a release's name, tests
   apart from the code, "risky", a long list, many files, or fear of compaction.
 - **Count from the tree, never in a person's hours or days:** the pieces (each thing the seat will report
@@ -140,7 +143,8 @@ between two sessions, which is where reviews find their defects.
   reads it. Where capacity forces a cut, it goes where the fewest values cross.
 - **It is not a pipeline when one spec is left, or when each step's answer decides the next.** A spec
   fixes its work before its seat starts, so exploring is one session's work, with helpers. Say so and
-  offer to build it in one session, unless the owner wants it hosted or reviewed.
+  offer to build it in one session, unless the owner wants it hosted or reviewed. One exploring step
+  inside fixed work stays in its spec, with both of its outcomes named.
 - **The yardstick is the repository's own:** what one session carries here, as
   `docs/_meta/engineering-loop.md` § This repository's rails (repository-owned) records it. The retro
   feeds it, by listing each seat's windows beside its spec's estimate. Where the rails record none yet,
