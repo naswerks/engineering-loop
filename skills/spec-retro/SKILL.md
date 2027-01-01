@@ -283,6 +283,12 @@ for. Do not generalise the deletion case into a licence to pick the bigger numbe
 Report: total · coordinator share (%) · per-session · uncosted turns. **Every total is a FLOOR while
 `uncostedTurnCount > 0`** — report it with the count, never as a total.
 
+**AND EACH SEAT'S SIZE BESIDE ITS SPEC'S ESTIMATE.** One row per build seat: the size its spec stated
+(its pieces, its files, the windows it expected) and what it took — the windows it used (its compactions
+plus one, from its FINAL's last line) and the files it changed. This row is what the next pipeline is
+sized from: it is the yardstick `docs/_meta/engineering-loop.md` § This repository's rails
+(repository-owned) records, and a spec that ended inside its first window is one the next author merges.
+
 A hosted coordinator is not a thin router: it reads plans, verifies claims in source, and writes a live
 ledger, so a coordinator share around a fifth of the run is cheap rather than alarming. An *unusually
 expensive* coordinator is the signal — it is usually diagnosing platform bugs, which is itself an anomaly
@@ -338,12 +344,18 @@ nobody. **A finding correctly found, correctly reasoned, and honestly written do
 > A finding is findable if a later effort reaches it from something it reads ANYWAY. A closed tracker is
 > not that. Neither is `sessions/code-review.md`, which is testimony.
 
+**FIRST SORT: DOES IT HAVE A CODE FIX IN THIS EFFORT'S OWN CODE?** If it does, a doc is not its exit.
+Written down is not done: a fixable defect filed as a living doc's open issue has been left, with a
+receipt. Its only exits are the fixit that already fixed it, or the mark **`to fix before the merge`**,
+which `pipeline-review` reads from this log and finishes before the merge.
+
 Every entry leaves for exactly one of these, and **the set is closed** — if the destination you want is
 not on this list, the honest answer is CLOSED with a reason:
 
 | Destination | Why a later effort reaches it |
 |---|---|
-| A working doc's **Living-Docs checklist** | `docs-process` patches a living doc; living docs get read |
+| **`to fix before the merge`** — the only exit, beside the fixit, for a finding with a code fix here | `pipeline-review` drains this mark before the merge; when the effort is filed with no pipeline review, `docs-process` turns each one still open into an open-issue row, so none is dropped |
+| A working doc's **Living-Docs checklist** — never for a finding with a code fix here | `docs-process` patches a living doc; living docs get read |
 | A **`live-checks.md` row the owner dictates** | The owner's own checks, read at every sitting — offered to the owner, never written without their word |
 | A named input in the **NEXT pipeline's brief** | The only legal forward-carry — no standing ledgers |
 | An **in-code revisit note at the symbol** | Grep-findable by whoever next opens that file |
@@ -357,11 +369,12 @@ another exit.
 **PUBLISH THE TALLY, with its derivation:**
 
 ```
-N logged · N forwarded · N closed · N UNHOMED
+N logged · N to fix before the merge · N forwarded · N closed · N UNHOMED
 ```
 
 **`UNHOMED` must be zero.** A non-zero count is not a footnote — it is this section's headline finding,
-and it names the run's real defect rather than the findings'.
+and it names the run's real defect rather than the findings'. **And `to fix before the merge` is work
+still owed, not a home:** publish its count beside the owner's next step, `pipeline-review {topic}`.
 
 **Count by SUBSTANCE, not by id.** Grep the log's distinctive text at its destination and confirm it
 landed. An id that appears downstream under a *different* finding is a collision, not a placement — and
@@ -404,4 +417,4 @@ is the look of a record with none of a record's properties.
 ## Related
 - `spec-coordinator` (the seat, and the run-time half of this skill's close-out demands) · `spec-build`
   (the builders) · `spec-seat` (their shared contract) · `spec-witness` (the read-only verifier) ·
-  `spec-pipeline` (which authored the specs you are grading)
+  `pipeline-create` (which authored the specs you are grading)

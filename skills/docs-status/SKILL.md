@@ -16,7 +16,11 @@ just counts.
    how far along." A folder's `README.md` is never a queue entry — skip it. These are active efforts; a non-empty queue means living docs may be going stale.
 
 2. **`research/` — waiting ideas.** List each doc in `docs/research/` (and topic subfolders) by name
-   with a one-line hook. This is the backlog of things to pick up next.
+   with a one-line hook. This is the backlog of things to pick up next. **A topic folder that holds a
+   pipeline** (a `00-ignition-brief.md`) says where it stands from its own files, and you report which of
+   these it has: **audited** (a `research/pipeline-audit.md`, and the commit its last pass names) ·
+   **closed** (its tracker says BUILD COMPLETE) · **reviewed** (a `sessions/pipeline-review.md`, and its
+   verdict). Nothing refuses a kick or a merge without one; this line is how a person sees it.
 
 3. **Recently done.** List the most recently modified filed efforts in the archive home
    `docs/_meta/docs-workflow.md` § The archive convention (repository-owned) names (a handful, newest first)
@@ -36,6 +40,8 @@ just counts.
      broken breadcrumb).
    - **low-lineage feature** — where the section keeps `## Lineage`: a feature doc with no Lineage rows =
      ungrounded; worth wiring its lineage.
+   - **over budget** — a doc on the repository's reading list whose size is past the budget the list
+     states for it: a candidate for `docs-audit-patterns`.
    - **menu drift** — read the menu's shape line (`rg -n 'naswerks-loop: menu=' docs/_meta/doc-index.md`;
      none means `menu=all`). On `menu=all`: a living doc the menu does not name. On `menu=curated`: a doc the
      menu names that falls short of the loop's standard (`docs/_meta/docs-workflow.md` § The

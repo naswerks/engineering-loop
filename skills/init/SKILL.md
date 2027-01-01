@@ -129,7 +129,8 @@ not. `init` never overwrites, never reorders, never deletes.
    new `engineering-loop.md` from the scan, under the law of the draft: each item carries only what a file
    the scan opened states — CONTRIBUTING, `CLAUDE.md` / `AGENTS.md`, `.husky/` / `.githooks/`, the CI
    workflows, a pull-request template, CODEOWNERS, the remote's default branch — and cites it, or keeps
-   its absent-line.
+   its absent-line. The item for what one session carries always keeps its absent-line at `init`: it is
+   measured from the repository's own runs, never scanned.
 3. The four floor drafts (`code-organization`, `backend-patterns`, `frontend-patterns`, `testing`) from
    `templates/docs/patterns/*.md`, filled as below.
 4. The standard-set drafts — `codegen`, `state-management`, `ui-style-guide`, `design-tokens`,
@@ -250,5 +251,5 @@ write, offer — and ask before doing either — to fill each new absent-line fr
 - The floor four are always drafted, even in a repository with no frontend — the reading floor must
   RESOLVE for every seat kind, and "No frontend detected — fill this in" is an honest doc. The standard
   seven are drafted only on evidence; their absence is recorded, never papered over.
-- Counterpart skills: `spec-seat` (reads the floor), `spec-build` (reads the role rows), `spec-pipeline`
+- Counterpart skills: `spec-seat` (reads the floor), `spec-build` (reads the role rows), `pipeline-create`
   (writes the brief `doctor` checks), `docs-write` / `docs-process` (the queue `doctor` reads).

@@ -1,6 +1,6 @@
 ---
 name: spec-ignite
-description: Become the IGNITION COPILOT for a spec pipeline — verify the committed ignition brief against live state, verify every step by receipt, and kick on the human's word. Authoring belongs to spec-pipeline; this seat VERIFIES, so it can run cold. Use right after spec-pipeline when the pipeline will run hosted (the manual alternative is spec-coordinator), or fresh with a topic whose specs are already authored. Two verbal gates — nothing moves before "stage it"; nothing spawns before "kick it".
+description: Become the IGNITION COPILOT for a spec pipeline — verify the committed ignition brief against live state, verify every step by receipt, and kick on the human's word. Authoring belongs to pipeline-create; this seat VERIFIES, so it can run cold. Use right after pipeline-create when the pipeline will run hosted (the manual alternative is spec-coordinator), or fresh with a topic whose specs are already authored. Two verbal gates — nothing moves before "stage it"; nothing spawns before "kick it".
 ---
 
 # spec-ignite
@@ -34,7 +34,7 @@ the named-finding discipline are UNCHANGED either way — **only the mouse hand 
    pipeline runs at a time, so that is the only gate on another pipeline, never one of its seats; known-blocker
    fixits landed (name them); the control plane up and a runner connected; the human's words per stage.
    Report any gate not yet green — you WAIT, never work around.
-3. **VERIFY the ignition brief — you do not author it.** `spec-pipeline` wrote `00-ignition-brief.md`
+3. **VERIFY the ignition brief — you do not author it.** `pipeline-create` wrote `00-ignition-brief.md`
    complete, from the hot session that placed the specs. **You may be a cold session, and that is fine,
    because your job is the check:** re-run the **Baselines** and confirm the quoted numbers; re-verify each
    **Platform state** claim against the code or a row. Correct whatever drifted and say what you corrected.
@@ -68,7 +68,7 @@ the named-finding discipline are UNCHANGED either way — **only the mouse hand 
    | `seats[].stageOrdinal` / `ordinal` | position in the sequence | sequential unless the brief declares stages |
    | `edges[]` | the shape + the sequence | `fromSeatIndex`/`toSeatIndex` are **indices into your own `seats` array**, not seat ids — the ids do not exist until the create answers. `unknown-seat-relation` names a bad relation |
 
-   **A CONDITIONAL FIXIT IS A PLANNED SEAT, NEVER A SPEC.** `spec-pipeline` authors at most one and only
+   **A CONDITIONAL FIXIT IS A PLANNED SEAT, NEVER A SPEC.** `pipeline-create` authors at most one and only
    as a possibility — *"MAY materialise… not authored up front; the coordinator charters it from the
    review's named list."* When the card carries it, the control plane creates it as a planned seat the
    coordinator supervises, shown as "if needed": it opens only when the coordinator charters it, and
@@ -118,7 +118,7 @@ action, never promise operator actions ("the grant is coming" recreates a wait o
 grant only lands on a LIVE park (requests expire — have the seat re-request first) · **NEVER raw terminal
 injects** — the human keyboard and the hardened ladders are the only submit paths.
 
-## The kick text — it is a POINTER, and `spec-pipeline` already wrote it
+## The kick text — it is a POINTER, and `pipeline-create` already wrote it
 
 The coordinator's task is the brief's own **`## The kick`** section, copied verbatim. Roughly:
 
@@ -275,7 +275,7 @@ you found rather than working around it.
   anomalies that may change it — surprises are findings, not adjustments.
 
 ## Related
-- `spec-pipeline` (authors what you ignite, including the brief you verify) · `spec-coordinator` (the
+- `pipeline-create` (authors what you ignite, including the brief you verify) · `spec-coordinator` (the
   coordinator's procedure, and the HAND-CRANKED alternative) · `spec-seat` + `spec-build` (what the
   control plane seeds into every build seat) · `spec-retro` (the close-out audit) · `spec-witness`
   (point one at the run you just ignited)

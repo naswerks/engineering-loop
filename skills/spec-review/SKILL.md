@@ -15,8 +15,8 @@ why you can see the seams between sessions that no session's own verification st
 **Find the format first.** This repository writes its formats (the doc header and status words, where an effort is filed, its rails) in the sections `rg -n '^#+ .*\(repository-owned\)' docs/_meta/` lists; read the one a step names before that step writes. This skill names the section, never the format.
 
 Two documents come out of a pipeline's close and they are deliberately different: **the retro looks
-inward, and you look in from outside.** They are independent grades, and reconciling them is somebody
-else's job.
+inward, and you look in from outside.** They are independent grades, and reconciling them is the
+pipeline review's job (`pipeline-review`, a session the owner opens after the close).
 
 ## The hard fences
 
@@ -64,7 +64,8 @@ instrument, and a reader who takes it for a cold one over-trusts its independenc
 ## Reading order (it matters)
 
 1. **The brief, down to § Platform state, and the specs** — what the pipeline said it would do, as a
-   whole and per slice, including each escape hatch, the owner's rulings and the declared out-of-scope.
+   whole and per slice, including the pieces each spec says it finishes, the owner's rulings and the
+   declared out-of-scope.
 2. **The session docs** — every seat's `tldr.md` in `sessions/`. What each seat claims it shipped,
    its honest gaps, its deferred findings, its receipts.
 3. **The working docs** in `docs/working/` — the narrative: what was tried, what failed, what changed.
@@ -153,28 +154,28 @@ Grade this from the evidence and say what you would change. **This lens is why t
 record and not just the code:** a defect and the process failure that let it through are usually the same
 finding seen twice.
 
-## Classifying findings — which earn a fixit
+## Classifying findings — what the fixit takes
 
-**A fixit exists when the pipeline would otherwise ship something UNTRUE, and only then.** Both conditions:
+**The fixit takes every finding that has a code fix in this effort's own code.** One question sorts a
+finding: *is there a change to this effort's code that makes it true?* If there is, it is a fixit
+candidate, however small. Rank them, because the seat works down the list:
 
-**(a) The pipeline ships a claim that isn't true** — one of exactly two flavours:
-- **It does not work, or works unsafely** — a broken feature, a security hole, a data-loss or forgeable
-  path. Security findings are in by construction.
-- **A receipt is false** — a TLDR, spec, or doc asserts something proven that the code does not do. This
-  matters as much as a bug, because the next pipeline builds on it.
+1. **UNTRUE — the pipeline ships a claim that isn't true.** It does not work, or works unsafely (a broken
+   feature, a security hole, a data-loss or forgeable path), or a receipt is false: a TLDR, spec, or doc
+   asserts something proven that the code does not do. A false receipt matters as much as a bug, because
+   the next pipeline builds on it.
+2. **Every other code fix** — an unremarked pattern break whose fix is to follow the pattern, a missing
+   guard, a test that cannot fail, a one-line config value.
 
-**(b) Leaving it costs more than a session costs** — it reaches the base branch, propagates to the next pipeline, or a
-human discovers it live.
-
-Everything else is a finding with a home, and you name the home:
+A finding with no code fix in this effort has a home, and you name the home:
 
 | Finding | Where it goes |
 |---|---|
-| (a) and (b) | **FIXIT CANDIDATE** — you classify, the coordinator rules |
-| (a) but not (b) | `docs/research/{topic}/project-status.md` § `## Deferred findings log`, with its receipt |
-| An unremarked pattern break | documented — the departure and its (missing) reason |
-| A loop/comms finding | `## Deferred findings log` + the retro's backlog |
-| Trivial or environmental — a config value, a one-line guard, "start the container" | **not a session.** Name it as a rider or a live-check row |
+| A code fix in this effort's own code | **FIXIT CANDIDATE**, ranked — you classify, the coordinator rules |
+| A pattern departure with a reason on record | documented — the departure and its reason |
+| A loop/comms finding | `docs/research/{topic}/project-status.md` § `## Deferred findings log` + the retro's backlog |
+| Code outside this effort, or a decision that is the owner's | `## Deferred findings log`, with its receipt and its destination |
+| Environmental, with no change to the code — "start the container" | **not a session.** Name it as a rider for the coordinator |
 
 **NAME THE PATH AND THE VERBATIM HEADING, NEVER A NICKNAME.** *"the deferred log"* is a name, not
 a place — and you are the one seat that cannot resolve it, because your entire value is having none
@@ -182,16 +183,15 @@ of the pipeline's context. A finding filed to a nickname lands nowhere. If the t
 the heading verbatim, that mismatch is itself a finding: report it, and file to the section that exists.
 
 **YOU DO NOT MINT AN ID NAMESPACE.** The effort has ONE finding sequence, allocated by the coordinator
-(`spec-pipeline`'s template says so). Number your findings **report-locally** and label them as such —
+(`pipeline-create`'s template says so). Number your findings **report-locally** and label them as such —
 `R-1`, `R-2`, … — and state plainly that the effort id is the coordinator's to assign at the ruling. A
 second sequence beside the coordinator's produces two different findings under one id; everything
 downstream cites the coordinator's, and the review's looks handled while it sits unread. A finding is not
 filed until it carries an effort id in the log.
 
-**ONE fixit seat per pipeline, maximum.** If three findings qualify they go into **one** session with a
-named list. Anything that does not fit is a chartered follow-up, stated honestly with its reason — a
-pipeline that needs two fixit seats is telling you the remainder belongs to the next one. This bound is
-what stops a review-fix-review spiral.
+**ONE fixit seat per pipeline, maximum.** Every candidate goes into **one** session with a named, ranked
+list. What one seat cannot carry is logged `to fix before the merge`, and the pipeline review finishes it
+— never a second fixit. This bound is what stops a review-fix-review spiral.
 
 ## Asking questions
 
@@ -234,9 +234,9 @@ a pipeline artifact, not a chat transcript, and it archives with the effort.
 {Your grade is your own. The coordinator's retro grades the same run from inside; two independent grades
 are the point.}
 
-## FIXIT CANDIDATES — (a) + (b), for the coordinator to rule on
-{Numbered. Each: what is untrue · the receipt · why leaving it costs more than a session ·
-the smallest fix that makes the claim true. If none: say NONE, plainly.}
+## FIXIT CANDIDATES — every finding with a code fix, ranked, for the coordinator to rule on
+{Numbered, untrue things first. Each: what is wrong · the receipt · what must be TRUE when it is fixed ·
+the smallest fix that makes it so. If none: say NONE, plainly.}
 
 ## Composition findings — the seams
 {What no single session could see. Name the sessions whose interaction produced it.}
@@ -247,7 +247,8 @@ the smallest fix that makes the claim true. If none: say NONE, plainly.}
 
 ## Deferred findings — with their DESTINATIONS
 | R-n | Finding | Found by | Destination |
-{Report-local ids — the coordinator allocates the effort id at the ruling. A DESTINATION is a place that
+{Findings with NO code fix in this effort — one that has a fix is a fixit candidate, above. Report-local
+ids — the coordinator allocates the effort id at the ruling. A DESTINATION is a place that
 exists and that someone reads: a working doc's Living-Docs checklist · an item for the owner's quick pass
 (offered in the chat; a `live-checks.md` row only when the owner dictates one) · a named input in the NEXT
 pipeline's brief · an in-code revisit note at the symbol · a chartered fixit ·

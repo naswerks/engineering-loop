@@ -56,7 +56,8 @@ test('an old copy: refresh marks the headings, adds the rails in place and resta
 });
 
 // A copy a repository has made its own: sections rewritten in its words, its loop text edited, CRLF line
-// endings, a frontmatter block above the stamp, and five of the rails' six items recorded.
+// endings, a frontmatter block above the stamp, and six of the rails' seven items recorded: the copy of a
+// repository that adopted the pack before the newest item existed.
 function adopterShape() {
   const wfLines = linesOf(restamp(reference('docs-workflow.md'), '0.3.0'));
   const dm = findSection(wfLines, '## Doc metadata (repository-owned)');
@@ -78,7 +79,8 @@ function adopterShape() {
     '- **Gates a commit passes.** A pre-commit hook runs the linter.\n',
     '- **Before a PR.** The full suite.\n',
     '- **Where a PR goes.** `develop`, from a `feature/*` branch.\n',
-    '- **Staging.** Explicit paths.\n', '\n',
+    '- **Staging.** Explicit paths.\n',
+    '- **Skills a seat meets here.** The deploy skill, at a release.\n', '\n',
     ...elLines.slice(rs.end),
   ].join('');
   return { 'docs-workflow.md': workflow, 'engineering-loop.md': engineering };
@@ -90,15 +92,18 @@ test('an adopted copy: every rewritten section and local edit survives byte for 
   try {
     const dry = run(dir);
     assert.match(dry, /## Doc metadata \(repository-owned\) *\| kept — yours, byte for byte/);
-    assert.match(dry, /rails item: Skills a seat meets here/);
+    assert.match(dry, /rails item: What one session carries/);
+    assert.doesNotMatch(dry, /rails item: Skills a seat meets here/, 'an item the copy records is never offered again');
     run(dir, '--write');
     assert.equal(read(dir, 'docs-workflow.md'), before['docs-workflow.md'].replace('version=0.3.0', `version=${packVersion}`), 'only the stamp moved');
     const packLines = linesOf(reference('engineering-loop.md'));
     const ps = findSection(packLines, RAILS);
-    const skillsItem = railsItems(packLines.slice(ps.start, ps.end)).find((it) => it.name === 'Skills a seat meets here').text;
+    const sizeItem = railsItems(packLines.slice(ps.start, ps.end)).find((it) => it.name === 'What one session carries').text;
+    assert.match(sizeItem, /fill this in/, 'the pack ships the item empty: a repository writes its own yardstick');
+    const lastOfTheirs = '- **Skills a seat meets here.** The deploy skill, at a release.\n';
     const expected = before['engineering-loop.md']
       .replace('version=0.3.0', `version=${packVersion}`)
-      .replace('- **Staging.** Explicit paths.\n', `- **Staging.** Explicit paths.\n${skillsItem}`);
+      .replace(lastOfTheirs, `${lastOfTheirs}${sizeItem}`);
     assert.equal(read(dir, 'engineering-loop.md'), expected, 'one rails item appended, the stamp moved, nothing else');
     assert.match(run(dir), /nothing to do/);
   } finally { rmSync(dir, { recursive: true, force: true }); }

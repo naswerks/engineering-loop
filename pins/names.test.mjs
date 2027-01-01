@@ -37,6 +37,18 @@ test('CONTROL: the census reads a name, skips a family, and flags a skill the pa
   assert.deepEqual(unknownIn('invoke the spec-parent skill, then docs-workflow.md'), ['spec-parent']);
 });
 
+test('CONTROL: the census reads the pipeline prefix, flags a renamed or invented one, and passes the prose compounds', () => {
+  assert.deepEqual(skillTokens('run pipeline-audit, then pipeline-review; `pipeline-*` names a family'), ['pipeline-audit', 'pipeline-review']);
+  assert.deepEqual(unknownIn('run the pipeline-close skill, or the old spec-pipeline'), ['pipeline-close', 'spec-pipeline']);
+  assert.deepEqual(unknownIn('refused with `pipeline-has-no-coordinator`; the range is origin/{base}...<pipeline-branch>'), []);
+});
+
+test("a person's session is never a seat: no seat kind runs a pipeline skill", () => {
+  const pipelineSkills = [...skills].filter((s) => s.startsWith('pipeline-')).sort();
+  assert.deepEqual(pipelineSkills, ['pipeline-audit', 'pipeline-create', 'pipeline-review']);
+  for (const [kind, skill] of Object.entries(KIND_SKILLS)) assert.ok(!skill.startsWith('pipeline-'), `the kind ${kind} runs ${skill}`);
+});
+
 test("every seat kind runs a skill the pack carries, and a spec seat's skill is named for its kind", () => {
   assert.deepEqual(Object.keys(KIND_SKILLS).sort(), [...KINDS].sort(), 'KIND_SKILLS and KINDS name different kinds');
   for (const kind of KINDS) {

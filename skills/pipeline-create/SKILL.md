@@ -1,25 +1,29 @@
 ---
-name: spec-pipeline
-description: Graduate a plan into a numbered spec pipeline in docs/research/{topic}/ — one ignition brief (the coordinator's spec and the charter every seat reads) plus one self-contained spec per build seat. Use when a research idea is "really getting into it" and a plan has come through (a plan-approval mode, if your harness has one) and you want to commit it as specs instead of executing it directly, or run spec-pipeline.
+name: pipeline-create
+description: Graduate a plan into a numbered spec pipeline in docs/research/{topic}/ — one ignition brief (the coordinator's spec and the charter every seat reads) plus one self-contained spec per build seat, each sized to the most one session can finish. Use when a research idea is "really getting into it" and a plan has come through (a plan-approval mode, if your harness has one) and you want to commit it as specs instead of executing it directly, or run pipeline-create.
 ---
 
-# spec-pipeline
+# pipeline-create
 
 Turn a *plan* into a durable, numbered **spec pipeline** in `docs/research/{topic}/`. This is phase 2 of
-the two-phase backlog model: `docs-backlog` parks an idea; `spec-pipeline` graduates the plan behind it
+the two-phase backlog model: `docs-backlog` parks an idea; `pipeline-create` graduates the plan behind it
 into specs. **The plan is throwaway — the specs carry every crumb.** A future session reads ONE spec + the
 brief and can build without the plan or the original conversation.
 
 **Find the format first.** This repository writes its formats (the doc header and status words, where an effort is filed, its rails) in the sections `rg -n '^#+ .*\(repository-owned\)' docs/_meta/` lists; read the one a step names before that step writes. This skill names the section, never the format.
 
-## The two-phase model
+## Where this sits
+
+`pipeline-*` are the sessions a person opens around a run; `spec-*` are the seats inside it.
 
 | Phase | When | Skill | Output |
 |---|---|---|---|
 | 1 — park the idea | a thought, no time to build | `docs-backlog` | a research doc in `research/` |
-| 2 — graduate to specs | research exists, you're getting into it (a plan has come through) | **`spec-pipeline`** | numbered specs in `research/{topic}/`; **the plan is now ephemeral** |
-| 3 — build | per spec | implement, then `docs-write` | working doc that `Source:`s its spec |
-| 4 — compile | effort done | `docs-process` | living docs patched; specs + working docs archived together |
+| 2 — graduate to specs | research exists, you're getting into it (a plan has come through) | **`pipeline-create`** | numbered specs in `research/{topic}/`; **the plan is now ephemeral** |
+| 3 — audit | before the kick, in a fresh session | `pipeline-audit` | the gaps that would stop a seat closed; the research done and filed |
+| 4 — build | per spec | a seat builds, then `docs-write` | working doc that `Source:`s its spec |
+| 5 — finish | the run closed, before the merge, in a fresh session | `pipeline-review` | what the run left is finished; whether the PR can merge |
+| 6 — compile | effort done | `docs-process` | living docs patched; specs + working docs archived together |
 
 ## What a pipeline folder contains
 
@@ -38,6 +42,9 @@ docs/research/{topic}/
                          file is one seat's spec
   project-status.md      the living tracker — the coordinator's journal (template below)
   live-checks.md         created with NO rows: it holds only the rows the owner dictates
+  research/              the inputs the plan came from, and what `pipeline-audit` files: its
+                         report and the questions it researched. A seat opens a doc here only
+                         when its spec points at it — the answer a seat needs is in its spec
   sessions/              the CONVERSATION — see below. NOT authored here: the FIRST seat
                          brings it into existence when it files, so a fresh folder has none
 ```
@@ -93,21 +100,63 @@ sessions/                        WHO PUTS IT THERE
 - **It archives with the effort**, and it is TESTIMONY: an archive pass repairs links elsewhere and
   leaves `sessions/**` byte-untouched. Editing testimony to make it tidy is how a record stops being one.
 
+## The sizing rule
+
+**The reason first.** Every seat pays a fixed cost before its first edit: its reading, its recon and its
+plan. A seat that carries on after a compaction pays a small part of that again. So the later part of a
+long spec is the cheapest building there is, and every boundary pays the fixed cost again and adds a seam
+between two sessions, which is where reviews find their defects.
+
+- **A spec is the most one session can build and verify.** Where the seat's harness compacts and carries
+  on, a session does not end when its context compacts: it finishes its spec, and a spec that takes two
+  compactions is a full spec, not an oversized one. Where the harness does not carry on, a spec is what
+  one window holds.
+- **Start with the whole plan in one spec. Every cut needs one of three reasons,** written in the
+  sequence's `Why it sits here` cell:
+  - **a hand-off** — something the seat cannot do, and cannot wait for inside its own run, must happen
+    first: another effort's merge, the owner's decision, a release only a person makes. A suite or a
+    release the seat starts and waits on is not one;
+  - **parallel** — the halves share no source files and are wanted at the same time;
+  - **capacity** — the spec is past what one session carries, by the repository's yardstick. Cut at
+    capacity, never down to the usual size.
+- **Never a reason:** another layer or language, another heading in the plan, a release's name, tests
+  apart from the code, "risky", a long list, many files, or fear of compaction.
+- **Count from the tree, never in a person's hours or days:** the pieces (each thing the seat will report
+  as shipped with its own proof), the files that change, the surfaces crossed (projects, apps, layers) and
+  the fronts of new design. Turning that count into windows is a judgement: the fronts of new design
+  weigh most, a file count alone never cuts a spec, and the retro corrects the judgement.
+- **Weigh the count.** Mechanical breadth is cheap: a sweep, a move, generated files or a deletion over
+  hundreds of files costs little, unless every site must be proven again on screen or needs a decision of
+  its own. A verify-and-fix walk over many screens fills a session whatever its diff, and it walks what
+  is left: each seat still proves the screens it built. Waiting on suites, releases and approvals adds
+  hours and no context.
+- **Helpers widen a session.** Pieces on files that do not overlap can go to helpers, each in its own
+  tree. What the seat carries of such a piece is its hand-off and its merge, so count a spec by what the
+  seat itself must hold: the design that crosses pieces, and the merged whole it proves. The spec names
+  the pieces that are a helper's.
+- **A spec expected to end inside its first window merges into its neighbour,** unless a hand-off stands
+  between them or the neighbour is at capacity.
+- **Cut along deliverables, never through one.** The seat that changes an endpoint proves the screen that
+  reads it. Where capacity forces a cut, it goes where the fewest values cross.
+- **It is not a pipeline when one spec is left, or when each step's answer decides the next.** A spec
+  fixes its work before its seat starts, so exploring is one session's work, with helpers. Say so and
+  offer to build it in one session, unless the owner wants it hosted or reviewed.
+- **The yardstick is the repository's own:** what one session carries here, as
+  `docs/_meta/engineering-loop.md` § This repository's rails (repository-owned) records it. The retro
+  feeds it, by listing each seat's windows beside its spec's estimate. Where the rails record none yet,
+  size by this rule alone and record the first run.
+- **Riders add work to a running spec; they never split it.** Check the size again after every
+  correction. The rule counts build specs: the review and docs-process rows are the pipeline's shape
+  (step 2b).
+
 ## Steps
 
 1. **Gather the inputs.** You need the *plan* (from a plan-approval mode, a conversation, or a written
    one) and the *research doc(s)* behind it. Pick the `{topic}` folder name (kebab-case; reuse an existing
    `research/{topic}/` if extending one).
 
-2. **Decide the slices.** Each numbered spec is **one self-contained build seat**. Cut the plan along
-   session boundaries — a slice a single session can build *and* verify **before its context compacts**.
-   Put them in build order.
-
-   **Size each spec for ONE session, and let the count fall out of that.** A pipeline of one or two specs
-   is a pipeline; so is one of eight or ten. There is no target count — a plan stretched to fill a
-   "usual" number of rows produces thin specs that each cost a full session's ceremony, and a plan
-   compressed to hit a small number produces specs no session can finish before compaction. The test per
-   slice: recon + plan + build + suite + FINAL TLDR fits in one session with room for two rulings.
+2. **Decide the slices, by § The sizing rule.** Each numbered spec is **one self-contained build seat**,
+   and the rule decides how many there are: there is no target count. Put them in build order.
 
 2b. **Decide the pipeline's SHAPE — ask the human both questions, with your recommendation.** The bookends
    are rows in the brief's sequence like any other seat, which is why the decision belongs here: nothing
@@ -118,13 +167,14 @@ sessions/                        WHO PUTS IT THERE
    it runs on. Recommend NO for a docs-only effort or a single narrow slice. Say which and why — this is a
    judgement about *this* code, so make the case and let the human rule.
 
-   **"Do you want DOCS-PROCESS as a row?"** In-pipeline gives you a zero-touch close: living docs patched
-   and the effort archived without a second sitting. **State the trade honestly:** `docs-process` is
-   designed as a fresh session over *merged* code, so in-pipeline it patches living docs against code that
-   is only **about to be** merged, and the move from `research/{topic}` into the archive home rides the
-   same PR. If the PR is not merged, or is partly reverted, those docs describe something absent. **Say in the
-   brief that the living-doc patches are contingent on the merge.** Out-of-pipeline is equally valid and
-   cheap — every artifact is durable, so it runs cold, later, over several efforts at once.
+   **"Do you want DOCS-PROCESS as a row?"** Recommend NO whenever a `pipeline-review` will run before the
+   merge, which is the default. A row runs at the coordinator's close, before that review has finished
+   what the run left: it patches living docs for code the review then changes, and it files the effort
+   before the review's own report exists. Out of the run, `docs-process` follows the review on the same
+   branch, so docs and code still land in one PR. **When the human keeps the row, state the trade
+   honestly:** it buys a zero-touch close, it patches living docs against code that is only **about to
+   be** merged, and the move from `research/{topic}` into the archive home rides the same PR. **Say in
+   the brief that the living-doc patches are contingent on the merge.**
 
    **Each row's KIND is a real vocabulary, not a label** — `build` · `fixit` · `review` · `docs-process`
    · `coordinator` · `retro` · `witness`. The kind decides which skills a seat is seeded with and which
@@ -163,8 +213,8 @@ sessions/                        WHO PUTS IT THERE
    0        the coordinator, with the brief as its spec
    01..NN   the build seats, with any `step` rows in their places
    {R}      REVIEW      — spec-review, if chosen. Runs on `git diff origin/{base}...<branch>` (the rails' base branch); no PR yet
-   {F}      FIXIT       — MAY materialise, one maximum, only if the review classifies an (a)+(b)
-                          finding AND the coordinator rules it in. Not authored up front; the
+   {F}      FIXIT       — MAY materialise, one maximum: it takes every review finding that has
+                          a code fix, once the coordinator rules it in. Not authored up front; the
                           coordinator charters it from the review's named list. Listed as a row
                           only when it must write a further repository: then directly after the
                           review row, with its `Repository` cell — anywhere else a launcher reads
@@ -192,15 +242,14 @@ sessions/                        WHO PUTS IT THERE
 
    **Six things every slice carries**, each earned by a session that did not have it:
 
-   - **AN ESCAPE HATCH — what a truthful PARTIAL looks like for THIS slice.** Name the smaller thing that
-     is still coherent and still shippable, and say what the builder must report when it stops there. This
-     is the highest-value sentence in a spec and one of the cheapest: a slice that has one lets a seat
-     stop cleanly on a measured number and say so; a slice without one leaves the cut to be improvised at
-     build time, under budget pressure, by the seat least able to judge it. **A spec with no partial
-     defined is a spec that can only succeed or lie.**
-   - **A size signal — even a wrong one.** Rough diff size, file count, session-fraction: anything. A
-     builder can correct an estimate at recon and will say so; it cannot correct silence, and a slice with
-     no signal reads as "however big it turns out to be."
+   - **THE FINISH LINE — `**Finishes:** every piece this spec names.`** Name the pieces, each a thing the
+     seat will report as shipped with its own proof, and write that line. A spec defines no partial and
+     no smaller version of itself: its seat finishes it, carrying on across a compaction when it must.
+     A seat leaves a piece only for one of the four reasons `spec-seat` names (something outside refused,
+     it needs the owner's decision, it waits on a release, it was tried and proven wrong), and says which.
+   - **Its size, counted from the tree — even a wrong count.** The pieces, the files that change, the
+     surfaces crossed, and the windows it expects, by § The sizing rule. Never a person's hours or days.
+     A builder can correct a count at recon and will say so; it cannot correct silence.
    - **The population, not an instance — and DERIVE it wherever you can.** *"Rename the verb at its 9 call
      sites"* and *"rename the verb across its 433 occurrences in 86 files"* are different sessions. Count
      the real population when you author the spec and write the number down; a census stated in instances
@@ -256,8 +305,10 @@ sessions/                        WHO PUTS IT THERE
    `## Where it came from` as an `Archive:` line; `spec-coordinator` hands it to the docs-process row and
    `docs-process` files there. A convention that needs nothing from you needs no line.
 
-6. **Stop.** The specs stay in `research/{topic}/`. Do NOT implement, do NOT touch living docs, do NOT
-   archive — those are later phases. Output the new files only.
+6. **Stop, and say what comes next.** The specs stay in `research/{topic}/`. Do NOT implement, do NOT
+   touch living docs, do NOT archive — those are later phases. Output the new files only, then name the
+   next step: **`pipeline-audit {topic}` in a fresh session, before the kick.** The session that wrote the
+   specs believes them; one that did not meets each spec the way its build seat will.
 
 ## The `00-ignition-brief.md` template
 
@@ -387,7 +438,8 @@ turn out to be wrong.
 
 ## Close-out
 Per-seat artifact filing · what the PR must say · the owner's quick pass (short and ordered, offered in
-the chat) · the receipt this pipeline owes about itself.
+the chat) · the receipt this pipeline owes about itself · **the step before the merge: `pipeline-review
+{topic}` in a fresh session**, which finishes what the run left and answers whether the PR can merge.
 
 **A HUMAN STEP OWES A RECEIPT, NOT A NARRATION.** If the sequence has a human `step` row, carry this rule
 into the brief verbatim: the step is exempt from `plan.md` (there is no build to plan) and is **NOT**
@@ -465,6 +517,9 @@ viewer because they are instructions to the coordinator, not content for the hum
      `spec-retro`'s findings disposition pass — this log is a HOLDING PEN, not an exit, and
      "deferred log" is therefore never itself a destination.
 
+     A FINDING WITH A CODE FIX IN THIS EFFORT'S OWN CODE NEVER GOES TO A LIVING DOC. Its destination
+     is the fixit, or `to fix before the merge`, which the pipeline review drains.
+
      THIS LOG IS DRAINED AT PIPELINE CLOSE by the retro's disposition pass: every entry leaves with a
      destination or an explicit CLOSE, and the tally is published. Author the log knowing it must
      drain — a log that is never drained outlives its pipeline and is read by nobody. -->
@@ -514,7 +569,7 @@ instruction that sends a seat's checks into this file.
 
 ## Notes
 
-- **Cardinal rule — *spare no crumb*.** `spec-pipeline` is an **exploder**, not a condenser. Carry every
+- **Cardinal rule — *spare no crumb*.** `pipeline-create` is an **exploder**, not a condenser. Carry every
   decision, every rejected alternative, every verified fact, every gotcha out of the plan and into the
   specs. If a spec is *shorter* than the plan section it came from, it probably dropped a crumb.
 - **Self-contained, like `docs-backlog`.** Assume the plan file (a scratch file under the harness's own
@@ -532,9 +587,9 @@ instruction that sends a seat's checks into this file.
   make them easy to correct.
 - **Anchor-checking isn't design-checking.** A spec can ship with every anchor verified and a genuine
   arithmetic bug. Work the DESIGN against real seeded state, not just the citations.
-- **Leave one genuine fork OPEN per spec, with an embedded recommendation** (options a/b + "my
-  recommendation, confirm"). It guarantees the judging seat actually judges, and the builder's answer has
-  beaten both the spec's and the coordinator's designs.
-- **Size for rider accretion.** Specs grow ~40% past authored size once riders land; cut slices with
-  headroom, and let overflow spin a `.5` fixit session rather than bloating a build session.
+- **Settle what reading or research can settle; leave one genuine fork OPEN per spec.** A "find out
+  during the build" is work for now, or for `pipeline-audit`: a seat that must research an outside fact
+  mid-build stops to do it. What stays open is one real design fork per spec, with an embedded
+  recommendation (options a/b + "my recommendation, confirm"). It guarantees the judging seat actually
+  judges, and the builder's answer has beaten both the spec's and the coordinator's designs.
 - Does NOT create working docs, patch living docs, or archive anything.

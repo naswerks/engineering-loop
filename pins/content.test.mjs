@@ -150,15 +150,67 @@ test('the parser contracts the control plane reads still hold', () => {
   assert.ok(seat.includes('NOT BLOCKING') && seat.includes('MID-BUILD UPDATE'));
   const build = readText(join(root, 'skills', KIND_SKILLS.build, 'SKILL.md'));
   for (const row of ['| **frontend** |', '| **backend** |', '| **mixed** |']) assert.ok(build.includes(row), `${KIND_SKILLS.build}: ${row}`);
-  for (const skill of ['spec-pipeline', 'spec-ignite']) {
+  for (const skill of ['pipeline-create', 'spec-ignite']) {
     const text = readText(join(root, 'skills', skill, 'SKILL.md'));
     assert.ok(text.includes('You are the COORDINATOR of the {topic} pipeline.'), `${skill}: the kick text`);
     assert.ok(text.includes(`Invoke the \`${KIND_SKILLS.coordinator}\` skill`), `${skill}: the kick names the coordinator's skill`);
   }
-  const pipeline = readText(join(root, 'skills', 'spec-pipeline', 'SKILL.md'));
-  for (const anchor of ['00-ignition-brief.md', '01..NN-{slice}.md', 'project-status.md', 'live-checks.md', 'sessions/', 'AN ESCAPE HATCH', 'Six things every slice carries', '## The sequence', '`step`', '## Rulings made during the run', 'An optional `Repository` column', 'Optional `Runtime`, `Endpoint` and `Model` columns', 'directly after the']) {
-    assert.ok(pipeline.includes(anchor), `spec-pipeline: ${anchor}`);
+  const pipeline = readText(join(root, 'skills', 'pipeline-create', 'SKILL.md'));
+  for (const anchor of ['00-ignition-brief.md', '01..NN-{slice}.md', 'project-status.md', 'live-checks.md', 'sessions/', 'research/', 'THE FINISH LINE', 'Six things every slice carries', '## The sizing rule', '**a hand-off**', '**parallel**', '**capacity**', "never in a person's hours or days", 'It is not a pipeline when one spec is left', '**Helpers widen a session.**', 'never down to the usual size', '## The sequence', '`step`', '## Rulings made during the run', 'An optional `Repository` column', 'Optional `Runtime`, `Endpoint` and `Model` columns', 'directly after the']) {
+    assert.ok(pipeline.includes(anchor), `pipeline-create: ${anchor}`);
   }
+});
+
+// A spec is finished: no skill, method doc or template offers a seat a smaller version of its spec. The
+// words that did are gone, and a seat that cannot finish a piece names one of four reasons instead.
+const LeavesWorkBehind = /escape hatch|truthful partial|with headroom|`\.5` fixit/i;
+
+test('nothing in the content offers a seat a partial, a hatch or a second session for its overflow', () => {
+  assert.deepEqual(census(LeavesWorkBehind), []);
+});
+
+test('CONTROL: the census fires on each way a partial was offered, and passes the rule that replaced them', () => {
+  for (const planted of ['takes its escape hatch', 'what a truthful PARTIAL looks like', 'cut slices with headroom', 'spin a `.5` fixit session']) {
+    assert.ok(LeavesWorkBehind.test(planted), `must fire on: ${planted}`);
+  }
+  assert.ok(!LeavesWorkBehind.test('**Finishes:** every piece this spec names. A piece is left only for one of four reasons.'));
+});
+
+// What each skill of this round must keep saying, folded so a clause may wrap. A fence that can be edited
+// away without a red is a fence nobody is holding.
+const fold = (text) => text.replace(/\s+/g, ' ');
+const KEPT = {
+  'spec-seat': ['## You finish your spec', 'something outside refused', "it needs the owner's decision", 'it waits on a release', 'it was tried and proven wrong', 'WHEN YOUR CONTEXT COMPACTS, CARRY ON', 'how many times your context compacted'],
+  'spec-review': ['The fixit takes every finding that has a code fix', 'ONE fixit seat per pipeline, maximum'],
+  'spec-coordinator': ["CHECK THE SPEC'S PIECES AGAINST THE FINAL", 'The fixit takes every finding that has a code fix', 'to fix before the merge', '`pipeline-review {topic}`'],
+  'spec-retro': ['`to fix before the merge`', 'N logged · N to fix before the merge · N forwarded · N closed · N UNHOMED', "EACH SEAT'S SIZE BESIDE ITS SPEC'S ESTIMATE"],
+  'docs-process': ['sessions/pipeline-review.md', 'none is dropped', "Respect a required doc's budget"],
+  'docs-status': ['audited', 'over budget'],
+  'pipeline-audit': ['A fact you fix; a decision you propose', 'checked against, never reopened', 'You run no suites', 'Do each once, or its nearest harmless form', '*settled*', '*narrowed*', '*open*', 'research/pipeline-audit.md', 'Trace every ask'],
+  'pipeline-review': ['the tree is the proof', 'Written down is not done', "The merge is the owner's", 'The range nobody reviewed', 'before fixing anything', 'a test that fails without it', 'sessions/pipeline-review.md', 'a helper that has none of this session'],
+  'docs-audit-patterns': ['You change no rule', 'You delete nothing without the owner', 'No rule is lost', 'the situation first', 'One rule per heading'],
+};
+const lost = (read) => Object.entries(KEPT).flatMap(([skill, anchors]) => anchors.filter((a) => !fold(read(skill)).includes(a)).map((a) => `${skill}: ${a}`));
+const skillText = (dir) => readText(join(root, 'skills', dir, 'SKILL.md'));
+
+test('each skill keeps the clauses this method rests on', () => {
+  assert.deepEqual(lost(skillText), []);
+});
+
+test('CONTROL: a skill with one clause removed is caught by name', () => {
+  const read = (dir) => (dir === 'pipeline-review' ? skillText(dir).replace("The merge is the owner's", 'The merge is yours') : skillText(dir));
+  assert.deepEqual(lost(read), ["pipeline-review: The merge is the owner's"]);
+});
+
+// The pack ships the yardstick empty. What one session carries is measured in a repository, so the rails
+// item is a line to fill in, and no skill states a number for it.
+test('the rails item for what one session carries ships as a line to fill in', () => {
+  const rails = readText(join(root, 'references', 'engineering-loop.md'));
+  const item = /- \*\*What one session carries\.\*\*([^\n]*\n(?:  [^\n]*\n)*)/.exec(rails.replace(/\r\n/g, '\n'));
+  assert.ok(item, 'the rails have lost the item');
+  assert.match(item[1], /fill this in/);
+  assert.doesNotMatch(item[1], /\d/, 'the shipped item states no number: a repository writes its own');
+  assert.ok(fold(skillText('pipeline-create')).includes("The yardstick is the repository's own"));
 });
 
 // A control plane that seeds a seat with a further repository says where the seat's tree is and leaves the
