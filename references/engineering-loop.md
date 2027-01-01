@@ -1,4 +1,4 @@
-<!-- naswerks-loop: version=0.10.0 -->
+<!-- naswerks-loop: version=0.11.0 -->
 # The Engineering Loop — flow, seats, skills, and the ceremony
 
 > The quick intro to how work gets built with this loop: the two loops (`docs-*` knowledge, `spec-*`
@@ -16,30 +16,42 @@
 `processed` falls relative to the merge:**
 
 ```
-idea -> chartered -> building -> REVIEWED -> fixed? -> retro -> PR'd -> ?
+idea -> chartered -> AUDITED -> building -> REVIEWED -> fixed? -> retro -> PR'd -> ?
 
-   with a P row      -> processed -> merged <- HUMAN     P runs on the BRANCH and rides the PR, so the
-                                                       living docs and the archive land WITH the code —
-                                                       and its patches are contingent on that merge
+   the pipeline review  -> processed -> READY -> merged <- HUMAN
+      (the default)        a session the owner opens after the close: it finishes what the run left,
+                           then hands the effort to docs-process on the BRANCH, so the living docs
+                           and the archive land WITH the code
 
-   without one       -> merged <- HUMAN -> processed    a cold session later, on the base branch, over
-                                                       one or several finished efforts at once
+   with a P row         -> processed -> READY -> merged <- HUMAN
+                           P ran at the coordinator's close, BEFORE a pipeline review could finish
+                           the run's leftovers — and its patches are contingent on that merge
+
+   with neither         -> merged <- HUMAN -> processed
+                           a cold session later, on the base branch, over one or several finished
+                           efforts at once
 ```
 
-**That fork is the whole of the P-row decision.** In-pipeline buys docs and code landing together;
-out-of-pipeline buys a clean PR diff and no contingency. Nothing else about the sequence changes.
+**That fork is where `processed` falls.** The pipeline review buys a finished effort and docs that
+describe it; a P row buys a close with no session for the owner to open; neither buys a clean PR diff and
+no contingency. `AUDITED` and the pipeline review are sessions the owner opens, and nothing refuses a kick
+or a merge without them: the pipeline's own files say whether each happened.
 
 **As skills:**
 
 ```
 Idea                    -> docs-backlog          -> research doc in docs/research/
 Research matures        -> a plan (a plan-approval mode, if the harness has one)
-Plan graduates          -> spec-pipeline         -> docs/research/{topic}/: the ignition brief (the
+Plan graduates          -> pipeline-create       -> docs/research/{topic}/: the ignition brief (the
                                                     coordinator's spec and the charter every seat
                                                     reads) + one spec per build seat +
                                                     project-status.md (the plan is now throwaway —
                                                     the specs carry every crumb)
-Same session — CHOOSE THE SEAT:
+Before the kick         -> pipeline-audit        -> a FRESH session reads every spec the way its seat
+  (a fresh session)                                 will: it walks the owner through what is being
+                                                    built, closes what would stop a seat, and does
+                                                    the research the specs left for build time
+Then — CHOOSE THE SEAT:
   hand-cranked          -> spec-coordinator      -> this session becomes the COORDINATOR and cuts
                                                     Prompt #1 (you relay every message)
   hosted                -> spec-ignite           -> this session becomes the IGNITION COPILOT:
@@ -53,15 +65,20 @@ Per spec (new session)  -> BUILD SEAT            -> recon, PLAN TLDR, rulings, b
 Builds done, if chosen  -> spec-review           -> the OUTSIDE look, before the retro and before the
   (a pipeline row)                                  PR: code + patterns + composition across seams +
                                                     the loop's own comms; sessions/code-review.md.
-                                                    Classifies which findings earn a fixit
-  if it found one       -> FIXIT row             -> one per pipeline MAX, coordinator-ruled, only when
-                                                    the pipeline would otherwise ship something untrue
+                                                    Classifies what the fixit takes
+  if it found one       -> FIXIT row             -> one per pipeline MAX, coordinator-ruled: every
+                                                    review finding that has a code fix
 Close (coordinator)     -> spec-retro            -> the INSIDE look: the ceremony audit, the ledger
                                                     reconciliation, the true economics; then
                                                     BUILD COMPLETE + the PR
-Effort done             -> docs-process          -> living docs patched (consuming the working docs
-  (fresh session, or a                              AND code-review.md); specs + working docs
-   pipeline row if chosen)                          archived together to docs/archive/{topic}/
+PR open, before merge   -> pipeline-review       -> a FRESH session the owner opens: the plan against
+  (a fresh session)                                 what shipped, what the run left behind, whether
+                                                    the PR can merge; it walks it locally, finishes
+                                                    every fix, and hands the effort to docs-process
+Effort done             -> docs-process          -> living docs patched (consuming the working docs,
+  (from the pipeline                                code-review.md AND the pipeline review); specs +
+   review, a fresh session,                         working docs archived together to
+   or a row if chosen)                              docs/archive/{topic}/
 Then, and ONLY these    -> the human MERGES the PR, and takes the quick pass   <- THE TWO HUMAN GATES
 Anytime / periodic      -> docs-status, docs-audit-feature, docs-audit-full  <- NEVER a pipeline row
 Alongside, optional     -> spec-witness — a session OUTSIDE the plane, read-only, no credential: a
@@ -81,7 +98,7 @@ its own branch, merged one after the other.
 **`docs-audit-*` is never a pipeline row.** It runs off-hours and scheduled, over the whole doc tree — not
 inside an effort, and not at an effort's close. A stale living doc is not something a pipeline must stop for.
 
-**The pipeline's SHAPE is decided at authoring, not by a runtime flag.** `spec-pipeline` asks whether the
+**The pipeline's SHAPE is decided at authoring, not by a runtime flag.** `pipeline-create` asks whether the
 effort wants a review row and a docs-process row, and writes them into the brief's sequence — so the coordinator
 learns the shape by reading its own sequence, and nothing needs a toggle. A pipeline can be plain,
 `+review`, `+review +process`, or `+process`.
@@ -110,17 +127,24 @@ What a commit and a PR pass here, beyond the loop. These add to the Hard rules b
   paths and `verify-staged`.
 - **Skills a seat meets here.** No repository skills recorded — fill this in: the repository's own skills
   a seat invokes by name, and when.
+- **What one session carries.** No yardstick recorded — fill this in: whether a seat's harness compacts
+  and carries on, what one seat has carried here (the files it changed, the windows it used), and where
+  that is measured.
 
 ## Two loops — both hand-crankable
 
 - **`docs-*` is the knowledge loop** and runs standalone, forever: small/everyday efforts are
   just *plan, build, `docs-write`, `docs-process`* — no pipeline, no coordinator, a flat working
   doc. This is the default and it never requires a control plane.
-- **`spec-*` is the execution loop** for work that is more than one session: `spec-pipeline`
-  graduates the plan, `spec-coordinator` takes the seat, build seats build one spec each. **Each spec is sized
-  for ONE session** — recon, plan, build, suite and FINAL TLDR before the session's context compacts —
-  and the spec count falls out of that: a pipeline of two specs is a pipeline, and so is one of ten. It
-  hands off to the knowledge loop at both ends (research docs in, working docs out).
+- **`spec-*` is the execution loop** for work that is more than one session: `pipeline-create`
+  graduates the plan, `spec-coordinator` takes the seat, build seats build one spec each. **Each spec is as
+  much as ONE session can finish** — a seat carries on across a compaction where its harness compacts, so
+  a spec is never cut to end before one — and the spec count falls out of the reasons to cut
+  (`pipeline-create` § The sizing rule): work that comes to one spec is built in one session, with no
+  pipeline. It hands off to the knowledge loop at both ends (research docs in, working docs out).
+- **`pipeline-*` are the sessions a person opens around a run,** and none is a seat: `pipeline-create`
+  writes it, `pipeline-audit` checks it in a fresh session before the kick, `pipeline-review` finishes it
+  in a fresh session before the merge.
 - **Either loop runs by hand or hosted.** The manual version is this document's ceremony with the human
   relaying; the hosted version is the control plane running the same ceremony, machine-relayed. When they
   drift, this doc + the `spec-coordinator` skill are the requirements; the control plane follows.
@@ -146,12 +170,15 @@ fresh session can resume as coordinator losslessly (`spec-coordinator {topic}`).
 | `docs-write` | docs | end of any build session (in a pipeline: on the coordinator's call) | finalize the working doc into `docs/working/` |
 | `docs-process` | docs | effort done, fresh session | patch living docs (verified vs code), archive |
 | `docs-audit-feature` / `docs-audit-full` | docs | doc suspected stale / monthly | deep-audit docs against code |
-| `spec-pipeline` | spec | a plan came through and you're committing to it | explode the plan into a numbered spec pipeline — *spare no crumb* |
-| `spec-coordinator` | spec | right after `spec-pipeline` (same session) or fresh with the topic | assume the coordinator seat |
+| `docs-audit-patterns` | docs | a doc every seat reads has outgrown one read | audit the reading list for size and form: each rule short and concrete, lookups in a companion doc, and a ledger of where every old rule went. It changes no rule |
+| `pipeline-create` | pipeline | a plan came through and you're committing to it | explode the plan into a numbered spec pipeline — *spare no crumb* — each spec as much as one session can finish |
+| `pipeline-audit` | pipeline | the pipeline is written and not yet kicked, in a FRESH session | walk the owner through what is being built, close what would stop a seat, do the research the specs left for build time, and say whether it is ready to kick |
+| `pipeline-review` | pipeline | the retro is filed and the PR is open, in a FRESH session | the reader of both accounts: the plan against what shipped, what the run left behind, whether the PR can merge; then it walks it locally, finishes every fix, and hands the effort to `docs-process` |
+| `spec-coordinator` | spec | right after `pipeline-create` (same session) or fresh with the topic | assume the coordinator seat |
 | `spec-seat` | spec | **every** seat the coordinator arms, invoked FIRST | **the CONTRACT, not a seat** — the shared half of every seat's procedure. `spec-coordinator` does NOT compose it: the coordinator writes rulings rather than receiving them |
 | `spec-build` | spec | igniting a build or fixit seat — manual (`spec-build {role} {spec}`) or hosted | **the BUILD JOB only** — one spec, the role's adds, the pin taxonomy, the suite protocol, the fixit variant. Its ceremony comes from `spec-seat` |
 | `spec-ignite` | spec | when an authored pipeline runs HOSTED (the `spec-coordinator` alternative) | the ignition copilot, and it can run COLD: gates, re-verify the brief's baselines + platform state against live HEAD, derive the stage card (human clicks Create), "kick it" with the brief's own kick text as the task; every UI gap a named finding |
-| `spec-review` | spec | a pipeline's builds are done, if it has a review row | the OUTSIDE look, before the retro and before the PR: correctness/security/**composition across session seams** · the patterns, with every departure identified · the loop's own comms. Two independent passes, consolidated. Classifies which findings earn a fixit; **its value is having none of the pipeline's context** |
+| `spec-review` | spec | a pipeline's builds are done, if it has a review row | the OUTSIDE look, before the retro and before the PR: correctness/security/**composition across session seams** · the patterns, with every departure identified · the loop's own comms. Two independent passes, consolidated. Classifies what the fixit takes: every finding with a code fix; **its value is having none of the pipeline's context** |
 | `spec-retro` | spec | the coordinator's LAST act, after any review and any fixit | the INSIDE look: a substrate-verified grade, the ceremony audit (did the acts write rows?), the ledger reconciliation, the true economics, the blindnesses, the ranked fixit backlog — *a retrospective that cannot indict its own author is marketing* |
 | `spec-witness` | spec | a pipeline looks wedged, or actors' claims conflict | the outside watcher: read-only, no credential, never a declared seat; its tools ship in `bin/` |
 | `init` | — | a repository that has none of this yet | create the `docs/` shape, the method docs, first drafts of every doc the skills read; `init doctor` says what is missing |
@@ -176,9 +203,10 @@ sends the REVIEW row into the coordinator's settled framing its own charter excl
 `docs-write` from a build skill's close-out — the row that has just *emptied* `docs/working/`. One base
 class, three wrong instructions, and none of it visible until the loop runs end to end.
 
-Session boundaries: plan/spec authoring is one session; each spec is one build session;
-`docs-process` is deliberately a *fresh* session; the pipeline's final spec audits the cumulative
-diff.
+Session boundaries: plan/spec authoring is one session; the audit before the kick is a *fresh* one; each
+spec is one build session; the pipeline review before the merge is a *fresh* one; `docs-process` is
+deliberately a *fresh* session, or a helper that has none of its caller's context; the pipeline's final
+spec audits the cumulative diff.
 
 ## The ceremony (one build session)
 

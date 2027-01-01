@@ -54,7 +54,14 @@ branch, which is the truth for that PR, and you say so at close.
    disposition, and the disposition is TOTAL:** a living-doc patch here · an existing fixit seat · a
    chartered follow-up · a new spec pipeline · or killed on record with the reason. **A finding with no named
    home is dropped, not deferred** — and the review's own classification (fixit candidate / deferred /
-   documented / trivial) is its recommendation, not your ruling.
+   documented) is its recommendation, not your ruling.
+
+   **AND A THIRD WHEN IT EXISTS: `sessions/pipeline-review.md`** — the ledger of the session that finished
+   what the run left, before the merge. Take each finding's outcome from it: one it fixed gets no
+   open-issue row, and an open-issue row an earlier pass wrote for it comes out. **The tracker's entries
+   marked `to fix before the merge` follow the same rule, and none is dropped:** with a pipeline review
+   filed, their outcome is the ledger's; with none, each one still open becomes a dated `## Open Issues`
+   row in the living doc that owns the code.
 
    **When you run as a seat INSIDE the pipeline** (before the PR merges) your living-doc patches describe
    code that is *about to* land. That is fine and deliberate — docs and code ride one PR instead of
@@ -63,6 +70,10 @@ branch, which is the truth for that PR, and you say so at close.
 
 2. **For each listed living doc** (in `guides/`, `patterns/`, `infrastructure/`, `features/`):
    - Read the living doc and the session doc's description of what changed.
+   - **Respect a required doc's budget.** A doc every seat reads at its start carries a size budget where
+     the repository's reading list states one (`docs/_meta/doc-index.md`). A patch that would take it past
+     the budget keeps the rule short and puts the lookup material — a catalogue, a recipe, a table that
+     grows — in the companion doc the rule links. `docs-audit-patterns` is what sets and restores it.
    - **Patch the stale sections** — don't rewrite. Preserve everything still accurate.
    - **Verify against code** — open the actual source file for each claimed change. Code is truth.
    - **Leave the verified date alone.** You verified the *specific* checklist changes against

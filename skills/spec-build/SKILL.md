@@ -151,9 +151,10 @@ repairs a pane silently re-makes a `superseded` live-check TRUE, so its "do not 
 false. **Grep `live-checks.md`, the tracker and the working docs for every behaviour you changed**,
 correct what is yours in the same commit, and hand back what is not.
 
-**A fixit chartered from a review's findings inherits no escape hatch** — every numbered spec carries one
-because `spec-pipeline` requires it, and you have no spec. If the charter you were handed did not state
-what a truthful partial looks like per named item, **ask for it** before you start designing.
+**A fixit chartered from a review's findings finishes every item on its list,** like any spec. The list is
+every review finding that has a code fix, untrue things first, and it is your whole charter: work down
+it, and leave an item only for one of the four reasons `spec-seat` names. If an item on it does not say
+what must be TRUE when it is fixed, **ask** before you start designing.
 
 ## Notes
 
@@ -161,5 +162,5 @@ what a truthful partial looks like per named item, **ask for it** before you sta
   greens, dropped rulings — are all belief-vs-ledger mismatches. Your beliefs block exists so the
   coordinator can catch them cheaply.
 - Counterpart skills: `spec-seat` (your contract) · `spec-coordinator` (the seat that arms you) ·
-  `spec-pipeline` (how your spec came to exist). The hosted version of you runs THIS same pair — the
+  `pipeline-create` (how your spec came to exist). The hosted version of you runs THIS same pair — the
   control plane's seed names both skills, in this order.

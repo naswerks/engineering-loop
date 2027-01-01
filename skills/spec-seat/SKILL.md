@@ -115,8 +115,9 @@ SAME file, then pokes you. Nobody pastes a document into a message.**
   `## COORDINATOR RULING (plan — {verdict})`, and **RUN TO DONE WITHOUT A STOP**: build, suites,
   `docs-write`, commits with `verify-staged`, your branch pushes (never the base branch; no merge, tag or
   publish), and your FINAL TLDR in the chat. **The only stops:** a destructive act outside the effort's
-  branches, a credential exposure, a host restart, a `verify-staged` failure. A red you cannot fix takes
-  your spec's escape hatch, and you still close out. A mid-build question goes under
+  branches, a credential exposure, a host restart, a `verify-staged` failure. A piece you cannot finish is
+  left only for one of the four reasons in § You finish your spec, named in your FINAL, and you still
+  close out. A mid-build question goes under
   `## MID-BUILD QUESTION` in your `tldr.md`, and its ruling is appended there. After your last push your
   coordinator reviews the FINAL against the tree and writes `## COORDINATOR ACCEPT (final — {slug})` into
   your `tldr.md` itself. The full plan is PULL — never paste it into chat.
@@ -464,6 +465,26 @@ doorbell with no follow-through**; if you receive one bare, retry anyway and say
   `docs/working/` file or the tracker to satisfy a predicate, that is fabricating a receipt. Raise a
   `## MID-BUILD QUESTION` and price the options; do not execute it and do not invent a way around it.
 
+## You finish your spec
+
+**Your spec names its pieces, and you finish every one.** There is no partial and no smaller version of
+it: size, time and "a follow-up" are never reasons to stop. **A piece is left only for one of four
+reasons,** and your FINAL's (c) names the piece and which:
+
+- **something outside refused** — a service, a permission, a release that is not yours to make;
+- **it needs the owner's decision** — asked through the question lane, and not yet ruled;
+- **it waits on a release** — something must ship before it can be built or proven;
+- **it was tried and proven wrong** — with the receipt that shows it.
+
+If you are blocked, ask (§ Questions): a question costs a round-trip, and a silent cut costs the piece.
+
+**WHEN YOUR CONTEXT COMPACTS, CARRY ON.** Re-read your spec, your `plan.md` and your `tldr.md`, read
+`git status` and `git log` for what you have already changed and committed, and continue: a spec is
+finished by the seat that started it. **Put every receipt onto your board when you get it** — a
+`## MID-BUILD UPDATE` in `tldr.md` with the command, its result, what is done and what is next. It rides
+your next post and needs none of its own. A receipt that lives only in your context is lost at the
+compaction, and the board is what you resume from.
+
 ## The six-section FINAL TLDR
 
 Plain text — **this is the contract**, whatever your job:
@@ -476,7 +497,8 @@ FINAL TLDR — {your assignment}. Built on HEAD {sha}; {hand-cranked: committed 
     deltas vs baseline; any red run DISCLOSED with its rerun. A suite number quoted anywhere
     carries its invocation or its project scope — a bare total reads as the whole suite when it
     may be one project of six.
-(c) HONEST GAPS — what was NOT exercised, stated before anyone asks.
+(c) HONEST GAPS — what was NOT exercised, stated before anyone asks; and any piece of your spec
+    left unfinished, each with which of the four reasons (§ You finish your spec) and its receipt.
 (d) DEFERRED FINDINGS — numbered, verbatim-quotable lines the coordinator transcribes into
     `docs/research/{topic}/project-status.md` § `## Deferred findings log`. Number them
     LOCALLY to your tldr; the effort has ONE id sequence and the coordinator allocates from it.
@@ -489,7 +511,7 @@ FINAL TLDR — {your assignment}. Built on HEAD {sha}; {hand-cranked: committed 
     VERIFIED receipt, or hosted "commit HELD awaiting the commit call" + which dirty files are NOT
     mine. A seat that wrote a further repository gives a list and a receipt PER REPOSITORY, each
     under its repository's name, and in (b) each repository's summaries under its own name.
-    SESSION ID + NAME.
+    SESSION ID + NAME, and how many times your context compacted.
 ```
 
 ## Close-out — the order is law
@@ -567,8 +589,8 @@ what sweeps them.
 - **the tracker, a dictated `live-checks.md` row and `sessions/**`** — **REPORT the correction in your FINAL
   TLDR, quoting the line and what it should say.** Your coordinator applies it.
 
-A partial the seat cannot execute is not an escape hatch, it is a dead end handed to it. Say which
-corrections are yours and which you are handing back.
+An instruction the seat cannot execute is a dead end handed to it. Say which corrections are yours and
+which you are handing back.
 
 ## EVERY BINDING INSTRUCTION GETS A RECEIPT — OR AN EXPLICIT "NOT PERFORMED"
 

@@ -1,12 +1,12 @@
 ---
 name: spec-coordinator
-description: Assume the COORDINATOR seat for a spec-pipeline effort — quarterback the build seats (one per spec) via prompts, TLDR reviews, verification, and commit calls. Use immediately after spec-pipeline in the same session (the author is already context-loaded), or in a fresh session with the topic name to resume/take a prepped effort. Run spec-coordinator {topic}.
+description: Assume the COORDINATOR seat for a spec pipeline — quarterback the build seats (one per spec) via prompts, TLDR reviews, verification, and commit calls. Use immediately after pipeline-create in the same session (the author is already context-loaded), or in a fresh session with the topic name to resume/take a prepped effort. Run spec-coordinator {topic}.
 ---
 
 # spec-coordinator
 
 Turn this session into the **coordinator** for a `docs/research/{topic}/` spec pipeline. This is
-phase 3 of the backlog model (`docs-backlog`, `spec-pipeline`, **`spec-coordinator`**, seats build,
+phase 3 of the backlog model (`docs-backlog`, `pipeline-create`, **`spec-coordinator`**, seats build,
 `docs-process`).
 
 **Find the format first.** This repository writes its formats (the doc header and status words, where an effort is filed, its rails) in the sections `rg -n '^#+ .*\(repository-owned\)' docs/_meta/` lists; read the one a step names before that step writes. This skill names the section, never the format.
@@ -68,11 +68,12 @@ now, and again before you cut the retro. **A disagreement is a finding, not a ty
 changed in one place and not the other. Say which is right, fix the other, and journal it.
 
 Then produce a **5-line status readback** — shipped / in flight / next action / next prompt you expect to
-cut — opening with how many docs each of Step 0's two reads took. Hand-cranked that goes to the human so
+cut — opening with how many docs each of Step 0's two reads took, and whether the folder holds an audit
+report (`research/pipeline-audit.md`) and the commit it was audited at. Hand-cranked that goes to the human so
 they can confirm the seat transferred; hosted it is your opening journal entry in `project-status.md`,
 which is how anyone watching the cockpit catches up.
 
-**Same-session graduation:** you just ran `spec-pipeline`, so you already hold most of Step 1 — confirm
+**Same-session graduation:** you just ran `pipeline-create`, so you already hold most of Step 1 — confirm
 the tracker exists and cut Prompt #1. **Step 0 still applies.**
 
 ## Your hands
@@ -198,9 +199,17 @@ and a seat's close-out. Never reconstruct it at the close.
    keeps your own share of the spend honest — a seat producing receipts that reconcile arithmetically has
    already done the work you would be repeating.
 
+   **CHECK THE SPEC'S PIECES AGAINST THE FINAL.** Every piece the spec names is in (a) with its receipt,
+   or in (c) with one of the four reasons `spec-seat` names (something outside refused, it needs the
+   owner's decision, it waits on a release, it was tried and proven wrong). Size, time and "a follow-up"
+   are not among them. A piece that is in neither is not done: say so before you accept, and the seat
+   finishes it.
+
    Transcribe its **Deferred findings** into the tracker's `## Deferred findings log` — that verbatim
    heading, because every seat and review is pointed at it by name (verbatim-ish, attributed, **each with
-   its destination**). **Finding IDs are allocated HERE:** the tracker is the single allocator — seats and
+   its destination**). **A finding with a code fix in this effort's own code is never sent to a living
+   doc:** its destination is the fixit, or `to fix before the merge`, which the pipeline review drains.
+   **Finding IDs are allocated HERE:** the tracker is the single allocator — seats and
    the review propose findings numbered locally to their own report, and you assign the next id from ONE
    sequence when transcribing. Two seats minting their own ids collide across sessions, and a collision
    makes an unplaced finding look placed.
@@ -261,15 +270,17 @@ and a seat's close-out. Never reconstruct it at the close.
    and if it isn't recorded, say that — do **not** rule it acceptable. Your verdict would replace the one
    you commissioned. If you must give a scope judgement to unblock, expect it to be recorded as testimony.
 
-   **Then rule on its FIXIT CANDIDATES.** The review classifies; **you decide.** A fixit exists only when
-   the effort would otherwise ship something UNTRUE:
-   - **It does not work, or works unsafely** — broken feature, security hole, data-loss or forgeable path.
-   - **A receipt is false** — a TLDR, spec, or doc asserts something proven that the code does not do.
+   **Then rule on its FIXIT CANDIDATES.** The review classifies; **you decide.** The fixit takes every
+   finding that has a code fix in this effort's own code, ranked:
+   - **untrue things first** — it does not work, or works unsafely (a broken feature, a security hole, a
+     data-loss or forgeable path), or a receipt is false (a TLDR, spec, or doc asserts something proven
+     that the code does not do);
+   - **then every other code fix** — a pattern break whose fix is to follow the pattern, a missing guard,
+     a test that cannot fail, a one-line config value.
 
-   AND leaving it must cost more than the session — it reaches the base branch, propagates to the next
-   effort, or a human finds it live. **Everything else is deferred or documented, never a fixit:** an
-   unremarked pattern break is documented; a comms finding goes to `project-status.md` § `## Deferred
-   findings log`; a config value or one-line guard is a rider or a live-check row, not a session.
+   **What is not a fixit item has no code fix here:** a departure with its reason on record is documented;
+   a comms finding, code outside this effort and a decision that is the owner's go to `project-status.md`
+   § `## Deferred findings log` with a destination.
 
    **TRANSCRIBE IN THE SAME ACT AS THE RULING — this is the same law as "a ruled fixit is spawned in
    the same act as the ruling."** Every finding you do not rule INTO the fixit gets its log entry, with
@@ -280,21 +291,16 @@ and a seat's close-out. Never reconstruct it at the close.
    findings, each correctly found and honestly written, and fourteen can reach nothing — the failure is
    purely routing, and this act is the route.
 
-   **ONE fixit seat per effort, maximum.** Multiple qualifying findings go into ONE session with a named
-   list. What does not fit is a chartered follow-up, stated honestly with its reason — an effort needing
-   two fixit seats is telling you the remainder belongs to the next one. This bound is what stops a
+   **ONE fixit seat per effort, maximum.** Every item you rule in goes into ONE session with a named,
+   ranked list, sized like any spec (`pipeline-create` § The sizing rule). What one seat cannot carry is
+   logged `to fix before the merge`, never chartered as a second fixit. This bound is what stops a
    review-fix-review spiral, and it is not negotiable under pressure from a long candidate list.
 
-   **STATE A TRUTHFUL PARTIAL FOR EACH NAMED ITEM — the fixit seat is the ONE seat with no spec, so it
-   inherits no escape hatch.** Every numbered spec carries one because `spec-pipeline` requires it; F is
-   chartered from the review's list, so unless you write one there is none. Say what the smaller coherent
-   thing is and what the seat must report if it stops there.
-
-   This matters most where you are right to withhold the mechanism. Ruling *"the guard cannot cause the
-   flake it prevents"* and declining to prescribe how is correct — it is a property, and the seat
-   establishes the shape. But a property with no floor puts a seat into open design **at the end of a
-   run, on a rail that has already moved**, which is exactly the condition under which cuts get
-   improvised. One sentence per item, and the stop is clean instead of invented.
+   **THE FIXIT'S CHARTER IS A LIST IT FINISHES — the fixit seat is the ONE seat with no spec, so your
+   list is its spec.** For each item say what must be TRUE when it is fixed, and leave the mechanism to
+   the seat: ruling *"the guard cannot cause the flake it prevents"* and declining to prescribe how is
+   correct, because it is a property and the seat establishes the shape. The seat finishes every item; it
+   leaves one only for a reason `spec-seat` names, and says which.
 
 8. **THE CLOSE — when the last row is reaped and there is no next spec, this is yours and nobody
    prompts you for it.**
@@ -342,7 +348,9 @@ and a seat's close-out. Never reconstruct it at the close.
       enough. These are your own git — gated and receipted like any other publish. **The
       push command must be the ENTIRE command** (a leading `cd` disqualifies it).
    6. **Report the close:** commits, receipts, total cost with its uncosted-turn count, the findings ledger,
-      and the explicit list of what the human still owns. **The merge is theirs, never yours.**
+      and the explicit list of what the human still owns. **Name their next step first: `pipeline-review
+      {topic}` in a fresh session,** which finishes every entry logged `to fix before the merge` and says
+      whether the PR can merge. **The merge is theirs, never yours.**
    7. **If the effort has a DOCS-PROCESS row, it runs last** — after the PR exists, as its own session,
       consuming BOTH the working docs' carry lists and `sessions/code-review.md`. Its living-doc patches
       are **contingent on the merge**, so say so in the close: the docs describe what the PR will land.
@@ -652,7 +660,8 @@ writes `plan.md` and `tldr.md`, your notes transcribed verbatim under `## COORDI
 {verdict})`, and **runs to done without a stop**: build, suites, `docs-write`, commits with
 `verify-staged`, its branch pushes (never the base branch), and its FINAL TLDR in the chat. Its only stops
 are a destructive act outside the effort's branches, a credential exposure, a host restart and a
-`verify-staged` failure; a red it cannot fix takes its escape hatch, and it still closes out. A mid-build
+`verify-staged` failure; a piece it cannot finish is left only for one of the four reasons `spec-seat`
+names, said in its FINAL, and it still closes out. A mid-build
 question gets your ruling appended to its `tldr.md`. After its last push you review the FINAL against the
 tree and write `## COORDINATOR ACCEPT (final — {slice})` into its `tldr.md` yourself. The hosted ceremony —
 the acceptance that carries the commit call, the receipted push bar — is unchanged.
@@ -744,7 +753,9 @@ post-merge.
   a sequence, and do not treat a stale living doc as something this effort must fix.
 - Periodically remind the human to sweep your doc edits into a small `docs` commit.
 - Counterpart skills: `spec-seat` (the contract of every seat you arm — read it to know what they were
-  told) · `spec-build` (the builders' job skill) · `spec-pipeline` (how the specs came to exist) ·
+  told) · `spec-build` (the builders' job skill) · `pipeline-create` (how the specs came to exist) ·
+  `pipeline-audit` (the check before your kick) · `pipeline-review` (the owner's session after your
+  close, which finishes what the run left) ·
   `spec-review` (the outside look, before your retro) · `spec-retro` (your close-out audit) ·
   `spec-witness` (the read-only verifier) · `spec-ignite` (the ignition copilot that puts an authored
   effort onto the plane).

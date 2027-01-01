@@ -48,13 +48,17 @@ export const KIND_SKILLS = {
 };
 
 // Words shaped like a skill name that name no skill: the method doc, the placeholders, and the compounds
-// the prose uses. Every other spec-* or docs-* word the pack writes is a skill it carries.
-export const NOT_SKILLS = ['docs-workflow', 'spec-slug', 'spec-path', 'spec-doc', 'spec-driven', 'docs-only'];
+// the prose uses (the launcher's refusal codes and a branch placeholder among them). Every other spec-*,
+// docs-* or pipeline-* word the pack writes is a skill it carries.
+export const NOT_SKILLS = [
+  'docs-workflow', 'spec-slug', 'spec-path', 'spec-doc', 'spec-driven', 'docs-only',
+  'pipeline-has-no-coordinator', 'pipeline-has-many-coordinators', 'pipeline-not-startable', 'pipeline-branch',
+];
 
-// Every skill-shaped word in a text. A word followed by `*` or `-*` names a family (docs-*, docs-audit-*),
-// never one skill.
+// Every skill-shaped word in a text. A word followed by `*` or `-*` names a family (docs-*, docs-audit-*,
+// pipeline-*), never one skill.
 export function skillTokens(text) {
-  return [...text.matchAll(/\b(?:spec|docs)-[a-z]+(?:-[a-z]+)*\b(?![-*])/g)].map((m) => m[0]);
+  return [...text.matchAll(/\b(?:spec|docs|pipeline)-[a-z]+(?:-[a-z]+)*\b(?![-*])/g)].map((m) => m[0]);
 }
 
 export function compareVersions(a, b) {

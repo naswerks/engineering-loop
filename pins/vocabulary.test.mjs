@@ -69,7 +69,7 @@ export function scan(text) {
 }
 
 const family = [
-  'spec-pipeline', 'spec-seat', 'spec-build', 'spec-coordinator', 'spec-review', 'spec-retro',
+  'pipeline-create', 'pipeline-audit', 'pipeline-review', 'docs-audit-patterns', 'spec-seat', 'spec-build', 'spec-coordinator', 'spec-review', 'spec-retro',
   'spec-witness', 'spec-ignite', 'docs-process', 'docs-write',
 ];
 

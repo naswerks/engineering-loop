@@ -4,8 +4,9 @@
 
 The engineering loop as a Claude Code plugin: a **knowledge loop** (`docs-*`) that keeps a repository's
 living documentation true, and an **execution loop** (`spec-*`) that turns an approved plan into a numbered
-pipeline of agent sessions with a coordinator, build seats, a review seat and a retrospective. `init`
-makes a fresh repository ready for both.
+pipeline of agent sessions with a coordinator, build seats, a review seat and a retrospective. Three
+sessions you open yourself sit around a run (`pipeline-*`): one writes the pipeline, one audits it before
+it starts, one finishes it before its PR merges. `init` makes a fresh repository ready for all of it.
 
 The package root is the plugin root: `.claude-plugin/` and `skills/` sit at the top, so the same tree serves
 a person's CLI (through the marketplace, from this repository), a hosted runner (through npm), and a
@@ -25,7 +26,7 @@ release. Plugins load at session start, so start a new session (or run `/reload-
 To pick up a new release later: `claude plugin marketplace update engineering-loop`, then
 `claude plugin update naswerks@engineering-loop` (an install over an existing install does nothing).
 
-Skills are namespaced by the plugin: `/naswerks:docs-write`, `/naswerks:spec-pipeline`, `/naswerks:init`.
+Skills are namespaced by the plugin: `/naswerks:docs-write`, `/naswerks:pipeline-create`, `/naswerks:init`.
 
 **On a runner** (sessions started through the Agent SDK load a plugin only from a local path):
 
@@ -70,7 +71,10 @@ and never touches the rest of the text.
 | `docs-write` | docs | finalize the session's working doc |
 | `docs-process` | docs | patch living docs from working docs, verified against code, then archive |
 | `docs-audit-feature` · `docs-audit-full` | docs | audit living docs against code |
-| `spec-pipeline` | spec | explode an approved plan into numbered specs |
+| `docs-audit-patterns` | docs | audit the docs every seat reads first, so each can be read whole: rules short, lookups in a companion doc |
+| `pipeline-create` | pipeline | explode an approved plan into numbered specs, each as much as one session can finish |
+| `pipeline-audit` | pipeline | before the kick, in a fresh session: what is being built, what would stop a seat, the research done now |
+| `pipeline-review` | pipeline | before the merge, in a fresh session: what the run left, whether the PR can merge, then finish it |
 | `spec-coordinator` | spec | the coordinator seat |
 | `spec-seat` | spec | the contract every armed seat follows |
 | `spec-build` | spec | the build job for one spec |

@@ -1,4 +1,4 @@
-<!-- naswerks-loop: version=0.10.0 -->
+<!-- naswerks-loop: version=0.11.0 -->
 # Docs Workflow
 
 > How knowledge flows through `docs/`: the loop, the folder rules, the templates, and the `docs-*` skills.
@@ -86,14 +86,14 @@ that replaces the section rewrites alongside it):
 | **The archive convention** (this file) | the archive home for each kind of effort (hand-cranked, spec pipeline, follow-on round) and for audit reports · the shape inside it · what a working doc's `## Archive` line says, and whether a pipeline's ignition brief carries an `Archive:` line · the links a move repairs · what is frozen once filed | The Loop (the diagram and its prose) · Folders (`research/`, `working/`, `archive/`) · "Living docs vs session docs" · the skills table (`docs-process`) · Conventions (incident receipts, archived docs) · `engineering-loop.md` "The loop at a glance" |
 | **Doc metadata** (this file) | the header — its form and its place · the sweep: one command, one line per doc · the word for each loop state (below) · where the verified date lives, and the rule that moves it · whether `## Lineage` stays · the gates a doc passes, and the folders they exempt | the skills table (`docs-status`) · Conventions (the machine layer; dates in the header) · `engineering-loop.md`'s own header line and its `## Lineage` |
 | **Templates** (this file) | each template's header lines, at the state its writer names | — |
-| **This repository's rails** (`engineering-loop.md`) | the policy document, and how a seat reaches it · the gates a commit passes · the suite before a PR · the base branch, the PR target, the branch names and how a PR is opened · the staging rule · the repository's own skills a seat meets | the POLICY row of "Where a rule lives" · the Hard rules, which the rails add to and never subtract from |
+| **This repository's rails** (`engineering-loop.md`) | the policy document, and how a seat reaches it · the gates a commit passes · the suite before a PR · the base branch, the PR target, the branch names and how a PR is opened · the staging rule · the repository's own skills a seat meets · what one session carries here, the yardstick a spec is sized by | the POLICY row of "Where a rule lives" · the Hard rules, which the rails add to and never subtract from |
 
 **The loop's states.** The skills speak in four states, and § Doc metadata says which word this repository
 writes for each.
 
 | State | Written by | Means |
 |-------|------------|-------|
-| `draft` | `init`, `spec-pipeline`, `docs-backlog` | scanned or authored, not yet decided or verified |
+| `draft` | `init`, `pipeline-create`, `docs-backlog` | scanned or authored, not yet decided or verified |
 | `wip` | `docs-write` mid-effort, the pipeline's tracker | in progress |
 | `current` | `docs-process` for a doc it creates, `docs-audit-feature` | describes the code as it is |
 | `shipped` | `docs-write` for an effort's last session, `spec-review`'s report | finished — frozen once filed |
@@ -142,7 +142,7 @@ Keep what the skills need to find, change the words to yours:
   re-sorted, every file keeps its name and its place, `sessions/` rides along untouched, and the effort's
   working docs join the package under `implementation/`, with the tracker still the "read me first" at its
   root. When where a pipeline files depends on something only its authoring session knows, say so —
-  `spec-pipeline` then records the resolved path in the brief's `## Where it came from` as an `Archive:` line.
+  `pipeline-create` then records the resolved path in the brief's `## Where it came from` as an `Archive:` line.
 - **Your rails.** Fill each item of `engineering-loop.md` § This repository's rails from what the
   repository already wrote down — a policy document, hooks, CI, a pull-request template.
 - **Your menu.** A repository that already indexes its docs declares its menu curated and names that index:
@@ -185,12 +185,12 @@ it, the complete arc from "thing we'd like to do" to "done."
 ### Two topic-folder shapes (flat vs. spec-driven split)
 
 **There is always a working doc; a spec pipeline is added only when the work is large enough to plan as
-one** (via `spec-pipeline`). The trigger for the layout is simply *"does this effort have a spec pipeline?"*:
+one** (via `pipeline-create`). The trigger for the layout is simply *"does this effort have a spec pipeline?"*:
 
 - **Flat (no specs)** — the default. A small/single-session effort is just its working doc(s) (plus
   any `Source:` research doc) at the topic-folder root, chained by `Builds on`. This is how the legacy
   topic folders look.
-- **Split (has specs)** — when the effort used `spec-pipeline`, separate the two halves so the folder stays
+- **Split (has specs)** — when the effort used `pipeline-create`, separate the two halves so the folder stays
   navigable as it grows:
 
   ```
@@ -198,6 +198,8 @@ one** (via `spec-pipeline`). The trigger for the layout is simply *"does this ef
     project-status.md        <- the tracker/index — root, "read me first" (spans both halves)
     live-checks.md           <- the rows the owner dictated, if any
     specs/                   <- the spec pipeline: 00-ignition-brief · 01..NN slices
+    research/                <- what the plan came from, and what the audit before the kick filed:
+                                 its report and the questions it researched
     implementation/          <- the per-session working docs that built it
     sessions/                <- THE PIPELINE'S CONVERSATION, archived intact:
                                  {spec-slug}/plan.md  + {spec-slug}/tldr.md  per build session
@@ -209,6 +211,8 @@ one** (via `spec-pipeline`). The trigger for the layout is simply *"does this ef
                                  code-review.md                the review seat's outside look, if
                                                                the pipeline had a review row
                                  coordinator-retrospective.md  the coordinator's inside look
+                                 pipeline-review.md            the pipeline review's ledger and
+                                                               verdict, if one ran before the merge
                                  witness-ledger-{date}.md      a witness ledger, filed on the human's word
                                These are TESTIMONY: an archive pass repairs links elsewhere and
                                leaves sessions/** byte-untouched. Older archived sessions may
@@ -447,9 +451,9 @@ once the code is fixed. Keep entries one line, dated, and pointing at a `file:li
 {unresolved decisions}
 ```
 
-### Spec doc (a numbered pipeline — `spec-pipeline`)
+### Spec doc (a numbered pipeline — `pipeline-create`)
 
-When a research idea graduates into a real plan, `spec-pipeline` explodes it into a numbered pipeline in
+When a research idea graduates into a real plan, `pipeline-create` explodes it into a numbered pipeline in
 `docs/research/{topic}/`: `00-ignition-brief.md` (the coordinator seat's spec and the charter every seat
 reads — written whole at authoring, verified at ignition) · `01..NN-{slice}.md` (**one self-contained spec
 per build seat** — every numbered file is one seat's spec) · `project-status.md` (the tracker, which carries
@@ -478,11 +482,13 @@ spec set *is* the design history.
 
 ---
 
-## The skills — two loops, two prefixes
+## The skills — two loops, three prefixes
 
 **`docs-*` = the knowledge loop** (what the repo knows: capture, compile, audit).
-**`spec-*` = the execution loop** (how big work gets built: graduate a plan, a coordinator seat,
-build seats). They hand off at both ends: research docs feed `spec-pipeline`; every build session
+**`spec-*` = the execution loop** (how big work gets built: a coordinator seat, build seats, each skill
+named for the seat that runs it). **`pipeline-*` = the sessions a person opens around a run** (write it,
+audit it before the kick, review it before the merge); none of them is a seat.
+They hand off at both ends: research docs feed `pipeline-create`; every build session
 closes with `docs-write`; `docs-process` compiles the results back into living docs. A seat prompt
 never restates a rule a skill holds — the prompt points, the skill holds it. And a skill never restates
 what this file's repository-owned sections hold: the header a doc carries and where an effort is filed
@@ -491,19 +497,22 @@ come from this copy, so a repository changes them once, here.
 | Skill | When | What it does |
 |-------|------|-------------|
 | `docs-backlog` | Have an idea | Capture it as a research doc in `research/` |
-| `spec-pipeline` | A research idea is graduating into a real plan | Explode the plan into a numbered spec pipeline (the ignition brief + one self-contained spec per build seat + `project-status`) in `research/{topic}/`; the plan becomes ephemeral |
-| `spec-coordinator` | Right after `spec-pipeline` (same session, context-loaded) or to resume an effort fresh | Assume the coordinator seat: cut seat prompts (one per spec), review/verify TLDRs, give commit calls, own `project-status.md` — the same loop hand-cranked or hosted |
+| `pipeline-create` | A research idea is graduating into a real plan | Explode the plan into a numbered spec pipeline (the ignition brief + one self-contained spec per build seat + `project-status`) in `research/{topic}/`, each spec as much as one session can finish; the plan becomes ephemeral |
+| `pipeline-audit` | The pipeline is written and not yet kicked — a FRESH session | Walk the owner through what is being built, close what would stop a build seat, do the research the specs left for build time and file it in the pipeline's `research/`, correct the specs, and say whether it is ready to kick |
+| `pipeline-review` | The retro is filed and the PR is open — a FRESH session | Reconcile the plan with what shipped, find what the run left behind, answer whether the PR can merge, walk it locally, finish every fix, file `sessions/pipeline-review.md`, and hand the effort to `docs-process` |
+| `spec-coordinator` | Right after `pipeline-create` (same session, context-loaded) or to resume an effort fresh | Assume the coordinator seat: cut seat prompts (one per spec), review/verify TLDRs, give commit calls, own `project-status.md` — the same loop hand-cranked or hosted |
 | `spec-seat` | **Every** seat a coordinator arms — invoked FIRST, before the job skill | The CONTRACT, not a seat: the shared half of every seat's procedure — beliefs, plain-text PLAN TLDR, numbered questions w/ recommendations, the hand-cranked relay, six-section FINAL TLDR, commits once the plan is approved |
 | `spec-build` | Igniting a build or fixit seat — manually or platform-spawned, after `spec-seat` | The BUILD JOB only: one spec, the role's reading list, the pin taxonomy, the suite protocol; `fixit` variant for no-spec defect sessions. Its ceremony comes from `spec-seat` |
 | `spec-witness` | A pipeline looks wedged, actors' claims conflict, or you want a substrate-verified state report | The outside watcher — a session outside the plane, never a declared seat, no credential: git, transcripts, board files, the process table; zero writes into the run, zero rulings — the seats act, the human judges, the witness testifies |
-| `spec-ignite` | Right after `spec-pipeline` when the pipeline runs HOSTED (vs `spec-coordinator` for hand-cranked) | The ignition copilot: verify the committed brief, derive the stage card (the human clicks Create), "kick it", a hosted coordinator runs the pipeline; two verbal gates, everything announced, every UI gap a named finding |
-| `spec-review` | A pipeline's builds are done and it has a review row | The outside look, before the retro and before the PR: code + patterns + composition across session seams + the loop's own comms, in two independent passes. Files `sessions/code-review.md` and classifies which findings earn a fixit. **Its value is having none of the pipeline's context** |
+| `spec-ignite` | Right after `pipeline-create` when the pipeline runs HOSTED (vs `spec-coordinator` for hand-cranked) | The ignition copilot: verify the committed brief, derive the stage card (the human clicks Create), "kick it", a hosted coordinator runs the pipeline; two verbal gates, everything announced, every UI gap a named finding |
+| `spec-review` | A pipeline's builds are done and it has a review row | The outside look, before the retro and before the PR: code + patterns + composition across session seams + the loop's own comms, in two independent passes. Files `sessions/code-review.md` and classifies what the fixit takes: every finding with a code fix. **Its value is having none of the pipeline's context** |
 | `spec-retro` | The coordinator's LAST act, after any review and any fixit | The inside look: a substrate-verified grade, the ceremony audit (did the acts the seat believes it performed actually write rows?), the ledger reconciliation, the true economics, the blindnesses, and the ranked fixit backlog |
 | `docs-status` | Session start | Report what's recently archived, what's in `working/`, what's in `research/`; sweep the meta-comments for the condensed status table |
 | `docs-write` | End of a session | Finalize the working doc; it stays in `working/` (records its `## Archive` target) |
 | `docs-process` | Start of a session, `working/` has docs | Patch living docs from the working doc's checklist (verified vs code), then file the doc into `archive/` |
 | `docs-audit-feature` | Touched/suspect a doc, or periodic | Deep-audit one or more living docs (features / infrastructure / patterns) against code — audit report + corrected doc. Takes a single doc, a list, or a whole folder (folder mode also flags code with no doc) |
 | `docs-audit-full` | Monthly / after absence | Scan all docs for staleness/age, produce a prioritized re-verify plan |
+| `docs-audit-patterns` | A doc every seat reads has outgrown one read | Audit the reading list for size and form: each rule short and concrete, lookups moved to a companion doc, a ledger of where every old rule went. It changes no rule |
 
 ---
 

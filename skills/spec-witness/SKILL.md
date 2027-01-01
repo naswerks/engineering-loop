@@ -5,7 +5,7 @@ description: Become the WITNESS for a running or finished spec pipeline — a se
 
 # spec-witness
 
-Turn this session into the **witness** for a spec-pipeline effort: a watcher outside the run that resolves
+Turn this session into the **witness** for a spec pipeline: a watcher outside the run that resolves
 every dispute ("the push never parked", a backstop scare, a seat that looks stuck) by consulting the
 substrate, never by testimony. It works from what any session on the runner's machine can read — git, the
 transcripts, the board files, the process table — and it holds no credential of any kind.

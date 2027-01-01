@@ -233,11 +233,11 @@ test('CONTROL: the same folder whose sequence names its `01-` file as a seat rea
 const sequenceHeadings = (text) => text.split(/\r?\n/).filter((l) => l.trim() === '## The sequence').length;
 
 test('the brief template carries exactly one `## The sequence`', () => {
-  assert.equal(sequenceHeadings(readText(join(root, 'skills', 'spec-pipeline', 'SKILL.md'))), 1);
+  assert.equal(sequenceHeadings(readText(join(root, 'skills', 'pipeline-create', 'SKILL.md'))), 1);
 });
 
 test('CONTROL: a second `## The sequence` is counted', () => {
-  const text = readText(join(root, 'skills', 'spec-pipeline', 'SKILL.md'));
+  const text = readText(join(root, 'skills', 'pipeline-create', 'SKILL.md'));
   assert.equal(sequenceHeadings(`${text}\n## The sequence\n`), 2);
 });
 

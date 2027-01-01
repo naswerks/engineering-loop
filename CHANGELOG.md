@@ -3,6 +3,98 @@
 All notable changes to this package are recorded here. The format follows Keep a Changelog; the
 version is the one in `package.json` and `.claude-plugin/plugin.json`, which must agree.
 
+## [0.11.0] - 2027-01-01
+
+A minor: three skills are new, one is renamed, several act differently, and the doctor can newly DEGRADE a copy of the
+method docs (the rails gain an item). A repository acts on it in five steps (§ Upgrading from 0.10). Nothing a launcher
+reads has changed: the sequence's kinds and columns and the kick text are as they were.
+
+### Added
+
+- **`pipeline-audit`: the audit before the kick.** A fresh session, opened by a person after `pipeline-create` and
+  before the first seat is armed. It walks the owner through what will be built, then walks each spec as its seat
+  would and removes what would stop it: each outside action done once, each fact about the tree given a verdict
+  (*stands*, *changed*, *gone*, *cannot tell by reading*), work already built, each value that crosses seats, each
+  act given to a person. It does the research the specs left for build time, files it in the pipeline's
+  `research/` with each question ending *settled*, *narrowed* or *open*, and writes the answer into the spec. It
+  fixes facts and proposes decisions, never reopens one of the owner's rulings, runs no build, suite, server or
+  browser, and files
+  `research/pipeline-audit.md`. It is not a seat, and nothing refuses a kick without it.
+- **`pipeline-review`: the review before the merge.** A fresh session, opened by a person once the retro is filed
+  and the PR is open. It is the reader of both accounts of the run, the code review's and the retro's. It builds
+  one ledger of everything left, checked in the tree and read with no more helpers than the run had seats (each spec's pieces, everything the run said would happen
+  later, every departure from the plan, the range committed after the code review read, and what the merge sets
+  off), answers whether the PR can merge, walks the result locally the repository's own way, fixes everything
+  that has a code fix with a test that failed first, has a helper with none of its context read the fixes, files
+  `sessions/pipeline-review.md`, and hands the effort to `docs-process`. The merge stays the owner's.
+- **`docs-audit-patterns`: the docs every seat reads first, made readable whole.** It weighs each doc of the
+  reading list by section against its budget, sorts every passage (a rule, a lookup, a fact about one place in
+  the code, history, a repeat), rewrites each rule short (the situation, do this and not that, one line of why,
+  the test that holds it, an example as a shape), moves lookups to a companion doc, and shows where every old rule
+  went. It changes no rule and deletes nothing without the owner's yes.
+- **The rails gain an item: what one session carries.** `engineering-loop.md` § This repository's rails
+  (repository-owned) names a seventh thing a repository records: whether a seat's harness compacts and carries on,
+  what one seat has carried there, and where that is measured. The pack ships it as a line to fill in, and
+  `pipeline-create` sizes by it. `init refresh` adds the line to a copy that lacks it; `init doctor` shows it
+  as DEGRADE until it is filled.
+- **What a seat does when its context compacts** (`spec-seat` § You finish your spec): it re-reads its spec, its
+  `plan.md` and its `tldr.md`, reads the tree, and carries on; and it puts each receipt onto its board when it
+  gets it, so a compaction loses none. Its FINAL reports how many times it compacted.
+- **`docs-status` says where each pipeline stands** from its own files (audited, closed, reviewed), and flags a
+  required doc that is over the budget its reading list states. `docs-process` respects that budget.
+
+### Changed
+
+- **`spec-pipeline` is `pipeline-create`.** The three `pipeline-*` skills are the sessions a person opens around
+  a run; `spec-*` are the seats inside it. The old name is gone, with no alias.
+- **The sizing rule** (`pipeline-create` § The sizing rule). A spec is the most one session can build and verify,
+  and where a seat's harness compacts and carries on, a session does not end at a compaction. The author starts
+  with the whole plan in one spec and cuts only for a hand-off, for parallel work, or for capacity by the
+  repository's own yardstick; counts from the tree, never in a person's hours or days; hands pieces on separate files
+  to helpers, so a spec is counted by what its seat holds; and says so when one spec is left, or when each step's
+  answer decides the next, because that is not a pipeline. The text that sized a spec to end before a compaction, with room to spare,
+  is gone.
+- **A spec is finished.** No spec defines a partial of itself: each carries `Finishes: every piece this spec
+  names`. A seat leaves a piece only when something outside refused, it needs the owner's decision, it waits on a
+  release, or it was tried and proven wrong, and says which in its FINAL. The coordinator checks the spec's pieces
+  against the FINAL before it accepts.
+- **The fixit takes every review finding that has a code fix**, untrue things first (`spec-review`,
+  `spec-coordinator`, `spec-build`). It is still one seat per pipeline. What it cannot carry is not a second
+  fixit: it is logged to fix before the merge.
+- **A finding with a code fix never exits to a living doc** (`spec-retro` § 10, `spec-coordinator`). Its exits
+  are the fixit and the mark `to fix before the merge`, which `pipeline-review` drains. The retro's tally gains
+  that count. When an effort is filed with no pipeline review, `docs-process` turns each one still open into an
+  open-issue row, so none is dropped.
+- **`docs-process` follows the pipeline review.** `pipeline-create` now recommends against a docs-process row
+  whenever a pipeline review will run: the review hands the effort to `docs-process` on the branch, so docs and
+  code still land in one PR. A brief that carries the row runs as before.
+- **`spec-retro` § 5 lists each seat's size beside its spec's estimate**, which is what the next pipeline is
+  sized from.
+
+### Upgrading from 0.10
+
+In this order:
+
+1. **Take the release where every session loads it:** `claude plugin marketplace update engineering-loop`, then
+   `claude plugin update naswerks@engineering-loop --scope <scope>` for each scope that runs sessions, and a new
+   session. A runner takes `@naswerks/engineering-loop@0.11.0` in the folder its plugin directories name, and is
+   restarted by its owner with no seat live.
+2. **Type `/naswerks:pipeline-create` where you typed `/naswerks:spec-pipeline`.** A brief's kick names the
+   coordinator's skill, which has not moved, so a folder already written starts as it did.
+3. **Run `init refresh --write`.** It adds the rails item as its line to fill in and restamps both copies, and it
+   changes nothing else of yours. Fill the item in once you have a run to measure; until then `pipeline-create`
+   sizes by its rule alone.
+4. **Bring your copy of the loop text up to date.** Copy both references again, or replace these spans in your
+   own: in `engineering-loop.md`, § The loop at a glance (both fenced blocks and the paragraph under the first),
+   § Two loops (the `spec-*` bullet, and the `pipeline-*` bullet that follows it), § The skills (the table), and
+   the sentence that opens "Session boundaries"; in `docs-workflow.md`, § The skills (its opening paragraph and
+   the table), the rails row of the map in § The repository-owned sections, and every other `spec-pipeline`. If
+   you kept the loop's own § The archive convention, its tree gains `research/` and
+   `sessions/pipeline-review.md`; if you replaced it, yours stands.
+5. **Specs written under 0.10.** One that defines a partial of itself still runs, and its seat is now told to
+   finish every piece: strike the partial and write the `Finishes` line, or run `pipeline-audit` on the folder,
+   which does it.
+
 ## [0.10.0] - 2026-11-22
 
 A minor: the doctor can newly fail a brief, in a `Runtime`, `Endpoint` or `Model` cell. The method docs change only
