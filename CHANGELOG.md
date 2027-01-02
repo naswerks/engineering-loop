@@ -3,6 +3,14 @@
 All notable changes to this package are recorded here. The format follows Keep a Changelog; the
 version is the one in `package.json` and `.claude-plugin/plugin.json`, which must agree.
 
+## [Unreleased]
+
+### Fixed
+
+- **The Start-here stanza names all three prefixes.** `templates/claude-md-stanza.md` named `docs-*` and `spec-*`;
+  it now names `pipeline-*` too, as the sessions a person opens around a run. `init doctor` finds a stanza by its
+  marker, so a stanza already written keeps its words until its repository changes them.
+
 ## [0.11.0] - 2027-01-01
 
 A minor: three skills are new, one is renamed, several act differently, and the doctor can newly DEGRADE a copy of the

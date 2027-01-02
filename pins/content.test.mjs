@@ -204,13 +204,26 @@ test('CONTROL: a skill with one clause removed is caught by name', () => {
 
 // The pack ships the yardstick empty. What one session carries is measured in a repository, so the rails
 // item is a line to fill in, and no skill states a number for it.
-test('the rails item for what one session carries ships as a line to fill in', () => {
-  const rails = readText(join(root, 'references', 'engineering-loop.md'));
+const yardstick = (rails) => {
   const item = /- \*\*What one session carries\.\*\*([^\n]*\n(?:  [^\n]*\n)*)/.exec(rails.replace(/\r\n/g, '\n'));
-  assert.ok(item, 'the rails have lost the item');
-  assert.match(item[1], /fill this in/);
-  assert.doesNotMatch(item[1], /\d/, 'the shipped item states no number: a repository writes its own');
+  if (!item) return ['the rails have lost the item'];
+  return [
+    ...(/fill this in/.test(item[1]) ? [] : ['the item is no longer a line to fill in']),
+    ...(/\d/.test(item[1]) ? ['the item states a number: a repository writes its own'] : []),
+  ];
+};
+
+test('the rails item for what one session carries ships as a line to fill in', () => {
+  assert.deepEqual(yardstick(readText(join(root, 'references', 'engineering-loop.md'))), []);
   assert.ok(fold(skillText('pipeline-create')).includes("The yardstick is the repository's own"));
+});
+
+test('CONTROL: a rails item that is gone, filled in or given a number is caught, and a line to fill in passes', () => {
+  const rails = (item) => `- **Skills a seat meets here.** None recorded.\n${item}\n## Two loops\n`;
+  assert.deepEqual(yardstick(rails('')), ['the rails have lost the item']);
+  assert.deepEqual(yardstick(rails('- **What one session carries.** Seats compact and carry on.\n  Capacity is three windows.\n')), ['the item is no longer a line to fill in']);
+  assert.deepEqual(yardstick(rails('- **What one session carries.** No yardstick recorded — fill this in: a seat\n  has used 450K tokens at its first edit.\n')), ['the item states a number: a repository writes its own']);
+  assert.deepEqual(yardstick(rails('- **What one session carries.** No yardstick recorded — fill this in: whether a seat\'s\n  harness compacts and carries on.\n')), []);
 });
 
 // A control plane that seeds a seat with a further repository says where the seat's tree is and leaves the
